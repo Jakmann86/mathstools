@@ -3,291 +3,335 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jakmann // Maths</title>
-  <meta name="description" content="Maths games, lesson starters and classroom tools by Jakmann.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2305030c'/%3E%3Crect x='2' y='2' width='12' height='2' fill='%23ff2e88'/%3E%3Crect x='2' y='2' width='2' height='12' fill='%23ff2e88'/%3E%3Crect x='7' y='7' width='3' height='3' fill='%2319f1ff'/%3E%3C/svg%3E">
+  <title>Yak Hat Education</title>
+  <meta name="description" content="Yak Hat Education: maths games, lesson starters and classroom tools.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23090b14'/%3E%3Crect x='3' y='3' width='10' height='2' fill='%2322e3ff'/%3E%3Crect x='3' y='3' width='2' height='10' fill='%2322e3ff'/%3E%3Crect x='7' y='7' width='3' height='3' fill='%23ff3d8b'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #05030c;
-      --panel: #0c0820;
-      --line: #2b1f55;
-      --text: #d7d3ee;
-      --dim: #7d73a8;
-      --pink: #ff2e88;
-      --cyan: #19f1ff;
-      --amber: #ffb000;
-      --px: 'Press Start 2P', ui-monospace, monospace;
-      --term: 'VT323', ui-monospace, 'Courier New', monospace;
+      --bg: #090b14;
+      --panel: #0f1220;
+      --panel-2: #141829;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-2: rgba(255, 255, 255, 0.16);
+      --text: #e8eaf4;
+      --muted: #8f95ad;
+      --cyan: #22e3ff;
+      --pink: #ff3d8b;
+      --ui: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: var(--term);
-      font-size: 22px;
-      line-height: 1.15;
-      min-height: 100vh;
+      font-family: var(--ui);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 3px dashed var(--cyan); outline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 
-    .wrap { max-width: 1008px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
-    /* ── title bar ── */
-    .bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 0 14px;
-      font-family: var(--px);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-    }
-    .bar .slash { color: var(--pink); margin: 0 0.5em; }
-    .bar a { color: var(--dim); }
-    .bar a:hover { color: var(--cyan); }
-
-    /* ── scene ── */
-    .scene {
+    /* ── banner ── */
+    .banner {
       position: relative;
-      container-type: inline-size;
-      border: 2px solid var(--line);
-      box-shadow: 6px 6px 0 #000;
-      background: #000;
+      height: clamp(190px, 22vw, 250px);
+      border-bottom: 1px solid var(--line);
       overflow: hidden;
+      background: #06070f;
     }
-    .scene canvas {
-      display: block;
+    .banner canvas {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
     }
-    .scene::after {               /* scanlines + corner darkening */
+    .banner::after {            /* fade into the page, faint scanlines */
       content: '';
       position: absolute;
       inset: 0;
       pointer-events: none;
       background:
-        repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0 1px, transparent 1px 3px),
-        radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%);
+        linear-gradient(180deg, rgba(9,11,20,0.0) 35%, rgba(9,11,20,0.78) 78%, var(--bg) 100%),
+        linear-gradient(90deg, rgba(9,11,20,0.7) 0%, rgba(9,11,20,0.15) 55%, transparent 100%),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.14) 0 1px, transparent 1px 3px);
     }
+    .banner .wrap { position: relative; z-index: 2; height: 100%; }
 
-    .spot {
-      position: absolute;
-      display: block;
+    .nav {
       z-index: 2;
-      color: var(--a);
-    }
-    .spot::before {               /* hover tint over the whole building */
-      content: '';
       position: absolute;
-      inset: 0;
-      background: var(--a);
-      opacity: 0;
-    }
-    .spot.hot::before { opacity: 0.14; }
-    .spot:focus-visible { outline: 3px dashed var(--a); outline-offset: 2px; }
-
-    .sign {
-      position: absolute;
+      top: 22px; left: 28px; right: 28px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-family: var(--px);
-      line-height: 1.35;
-      color: #fff;
-      text-shadow: 0 0 0.25em var(--a), 0 0 0.7em var(--a), 0 0 1.4em var(--a);
-      white-space: nowrap;
-      pointer-events: none;
-    }
-    .sign span:first-child { opacity: 0.8; }
-    .spot.legacy .sign { text-shadow: 0 0 0.25em var(--a), 0 0 0.6em var(--a); color: #ffe7b0; }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .sign { animation: hum 5s steps(1) infinite; }
-      .spot:nth-child(2) .sign { animation-delay: -1.7s; animation-duration: 7s; }
-      .spot:nth-child(3) .sign { animation: hum2 9s steps(1) infinite; }
-      @keyframes hum  { 0%,93%,96%,100% { opacity: 1 } 94%,97% { opacity: .55 } }
-      @keyframes hum2 { 0%,60%,63%,66%,100% { opacity: 1 } 61%,64% { opacity: .35 } 65% { opacity: .7 } }
-    }
-
-    /* ── adventure-game sentence line ── */
-    .verb {
-      margin: 18px 0 34px;
-      padding: 12px 14px;
-      min-height: 46px;
-      border: 2px solid var(--line);
-      background: var(--panel);
-      font-family: var(--px);
+      justify-content: flex-end;
+      font-family: var(--mono);
       font-size: 12px;
-      letter-spacing: 0.06em;
-      color: var(--dim);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-    .verb .t { color: var(--cyan); }
-    .verb .cur {
-      display: inline-block;
-      width: 0.7em; height: 1em;
-      margin-left: 0.4em;
-      vertical-align: -0.12em;
-      background: var(--cyan);
+    .nav a { color: var(--muted); padding: 4px 0; border-bottom: 1px solid transparent; }
+    .nav a:hover { color: var(--text); border-color: var(--cyan); }
+
+    .brand { position: absolute; z-index: 2; left: 28px; bottom: 26px; }
+    .brand h1 {
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
     }
-    @media (prefers-reduced-motion: no-preference) {
-      .verb .cur { animation: blink 1s steps(1) infinite; }
-      @keyframes blink { 50% { opacity: 0; } }
+    .brand h1 span { color: var(--cyan); }
+    .brand p {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
     /* ── section heads ── */
+    main { padding: 52px 0 0; }
     .head {
       display: flex;
-      justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
-      margin: 0 0 14px;
-      font-family: var(--px);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      color: var(--dim);
-      text-transform: uppercase;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
     }
-    .head { flex-wrap: wrap; }
-    .head b { color: var(--pink); font-weight: 400; }
-    .head a { color: var(--cyan); }
+    .head h2 {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .head h2::before { content: '// '; color: var(--pink); }
+    .head a {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
     .head a:hover { color: #fff; }
 
-    /* ── project rows ── */
-    .rows { border-top: 2px solid var(--line); }
-    .row {
-      --a: var(--cyan);
-      display: grid;
-      grid-template-columns: 40px 1fr auto;
-      gap: 0 18px;
-      align-items: baseline;
-      padding: 18px 16px;
-      border-bottom: 2px solid var(--line);
-      border-left: 6px solid var(--a);
-    }
-    .row:hover, .row.hot { background: var(--panel); }
-    .row .n { font-family: var(--px); font-size: 11px; color: var(--dim); }
-    .row .ti {
-      font-family: var(--px);
-      font-size: 15px;
-      line-height: 1.5;
-      color: var(--a);
-      text-transform: uppercase;
-    }
-    .row .de { grid-column: 2; color: var(--text); font-size: 23px; margin-top: 4px; max-width: 54ch; }
-    .row .tags { grid-column: 3; grid-row: 1; display: flex; gap: 8px; }
-    .row .tag {
-      font-family: var(--px);
-      font-size: 9px;
-      letter-spacing: 0.08em;
-      padding: 5px 7px 4px;
-      border: 2px solid currentColor;
-      color: var(--dim);
-      white-space: nowrap;
-    }
-    .row .tag.live { color: #39ff88; }
-    .row .tag.count { color: var(--a); }
-
-    /* ── cartridges ── */
-    .carts { margin-top: 64px; }
-    .list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0 28px;
-      border-top: 2px solid var(--line);
-    }
-    .cart {
-      display: block;
+    /* ── thumbnails ── */
+    .thumb {
       position: relative;
-      padding: 12px 0 11px 2ch;
-      border-bottom: 1px dashed var(--line);
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #05060c;
+      border-bottom: 1px solid var(--line);
     }
-    .cart .no { font-family: var(--px); font-size: 9px; color: var(--pink); margin-right: 10px; }
-    .cart .nm { font-size: 25px; text-transform: uppercase; letter-spacing: 0.02em; }
-    .cart .tp { display: block; color: var(--dim); font-size: 20px; margin-left: 29px; }
-    .cart:hover .nm, .cart:focus-visible .nm { color: var(--cyan); }
-    .cart:hover::before, .cart:focus-visible::before {
-      content: '>';
+    .thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .3s;
+    }
+    .chip {
       position: absolute;
-      left: 0; top: 11px;
-      color: var(--cyan);
-      font-size: 25px;
+      bottom: 10px; left: 10px;
+      padding: 4px 8px 3px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(9, 11, 20, 0.82);
+      border: 1px solid var(--line-2);
+      color: var(--text);
+      backdrop-filter: blur(4px);
     }
+    .chip.live::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      margin-right: 7px;
+      background: #3dffa0;
+      border-radius: 50%;
+      vertical-align: 1px;
+    }
+
+    /* ── project cards ── */
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover, .card:focus-visible { border-color: rgba(34, 227, 255, 0.55); transform: translateY(-2px); }
+    .card:hover .thumb img { transform: scale(1.035); }
+    .card .body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+    .card .kind {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .card h3 {
+      margin: 6px 0 8px;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .card p { color: var(--muted); font-size: 0.98rem; max-width: 52ch; }
+    .card .go {
+      margin-top: auto;
+      padding-top: 20px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .card .go i { font-style: normal; display: inline-block; transition: transform .2s; }
+    .card:hover .go i { transform: translateX(4px); }
+    .card.legacy .thumb img { filter: grayscale(0.55) brightness(0.85); }
+    .card.legacy:hover .thumb img { filter: none; }
+
+    .card.wide { grid-column: 1 / -1; flex-direction: row; }
+    .card.wide .thumb { flex: 0 0 58%; aspect-ratio: auto; min-height: 340px; border-bottom: 0; border-right: 1px solid var(--line); }
+    .card.wide .body { justify-content: center; padding: 34px 36px; }
+    .card.wide h3 { font-size: 2.2rem; }
+    .card.wide .go { margin-top: 28px; padding-top: 0; }
+    .count {
+      display: inline-block;
+      margin-top: 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--pink);
+    }
+
+    /* ── game cards ── */
+    .arcade { margin-top: 72px; }
+    .games {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .game {
+      display: block;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: border-color .2s, transform .2s;
+    }
+    .game:hover, .game:focus-visible { border-color: rgba(255, 61, 139, 0.6); transform: translateY(-2px); }
+    .game:hover .thumb img { transform: scale(1.04); }
+    .game .meta { display: block; padding: 12px 14px 14px; }
+    .game .nm { font-weight: 600; font-size: 0.98rem; line-height: 1.25; letter-spacing: -0.005em; }
+    .game .tp { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+    .game.more {
+      grid-column: span 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 130px;
+      border-style: dashed;
+      border-color: var(--line-2);
+      background: transparent;
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .game.more:hover { border-color: var(--cyan); color: #fff; }
 
     footer {
-      margin: 72px 0 40px;
-      padding-top: 16px;
-      border-top: 2px solid var(--line);
+      margin-top: 88px;
+      padding: 24px 0 44px;
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      font-family: var(--px);
-      font-size: 9px;
-      letter-spacing: 0.08em;
-      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
     footer a:hover { color: var(--cyan); }
 
-    @media (max-width: 820px) { .list { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) {
-      body { font-size: 20px; }
-      .wrap { padding: 0 14px; }
-      .list { grid-template-columns: 1fr; }
-      .row { grid-template-columns: 28px 1fr; }
-      .row .tags { grid-column: 2; grid-row: auto; margin-top: 10px; }
-      .row .ti { font-size: 12px; }
-      .verb { font-size: 10px; }
+    @media (max-width: 980px) {
+      .games { grid-template-columns: repeat(3, 1fr); }
+      .game.more { grid-column: span 2; }
+    }
+    @media (max-width: 820px) {
+      .card.wide { flex-direction: column; }
+      .card.wide .thumb { flex: none; aspect-ratio: 16 / 9; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .card.wide .body { padding: 22px 24px 24px; }
+      .card.wide h3 { font-size: 1.7rem; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 18px; }
+      .nav, .brand { left: 18px; right: 18px; }
+      .brand { right: auto; }
+      .projects { grid-template-columns: 1fr; }
+      .games { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .game.more { grid-column: 1 / -1; min-height: 70px; }
+      .game .meta { padding: 10px 11px 12px; }
+      .game .nm { font-size: 0.9rem; }
+      .game .tp { font-size: 0.78rem; }
     }
   </style>
 </head>
 <body>
+  <header class="banner">
+    <canvas id="sky" width="320" height="72" aria-hidden="true"></canvas>
+    <nav class="nav" aria-label="Elsewhere"><a href="https://github.com/Jakmann86" rel="noopener">GitHub</a></nav>
+    <div class="brand">
+      <h1>Yak Hat <span>Education</span></h1>
+    </div>
+  </header>
+
   <div class="wrap">
-    <header class="bar">
-      <span>JAKMANN<span class="slash">//</span>MATHS</span>
-      <a href="https://github.com/Jakmann86" rel="noopener">GITHUB</a>
-    </header>
-
     <main>
-      <section class="scene" aria-label="Night street with a building for each project">
-        <canvas id="c" width="320" height="144" aria-hidden="true"></canvas>
-        <div id="spots"></div>
-      </section>
-
-      <div class="verb" aria-hidden="true"><span>Walk to</span> <span class="t" id="target"></span><span class="cur"></span></div>
-
       <section aria-labelledby="p-h">
-        <div class="head"><span id="p-h"><b>//</b> Projects</span></div>
-        <div class="rows" id="rows">
+        <div class="head"><h2 id="p-h">Projects</h2></div>
+        <div class="projects" id="projects">
           <noscript>
             <p><a href="/mathsgames/">Maths Arcade</a> · <a href="/maths-starters/">Maths Starters</a> · <a href="/maths_starters/">Old Maths Starters</a></p>
           </noscript>
         </div>
       </section>
 
-      <section class="carts" aria-labelledby="c-h">
+      <section class="arcade" aria-labelledby="g-h">
         <div class="head">
-          <span id="c-h"><b>//</b> Arcade cartridges</span>
-          <a id="arcade-all" href="/mathsgames/">Enter arcade &gt;</a>
+          <h2 id="g-h">Arcade games</h2>
+          <a id="arcade-all" href="/mathsgames/">View all &rarr;</a>
         </div>
-        <div class="list" id="games"></div>
+        <div class="games" id="games"></div>
       </section>
     </main>
 
     <footer>
-      <span>JAKMANN86</span>
-      <a href="https://github.com/Jakmann86" rel="noopener">GITHUB.COM/JAKMANN86</a>
+      <span>Yak Hat Education</span>
+      <a href="https://github.com/Jakmann86" rel="noopener">github.com/Jakmann86</a>
     </footer>
   </div>
 
@@ -296,11 +340,11 @@
   (function () {
     'use strict';
     var P = window.PROJECTS || [], G = window.GAMES || [], BASE = window.ARCADE_BASE || '/mathsgames/';
-    var W = 320, H = 144, ST = 124;               // scene size and street line, in scene pixels
-    var cv = document.getElementById('c'), ctx = cv.getContext('2d');
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ─── helpers ─── */
+    /* ───────── banner: a dithered night skyline with rain ───────── */
+    var W = 320, H = 72, ST = 62;
+    var cv = document.getElementById('sky'), ctx = cv.getContext('2d');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function rng(seed) {
       return function () {
         seed |= 0; seed = seed + 0x6D2B79F5 | 0;
@@ -310,23 +354,18 @@
       };
     }
     function hex(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
-    function css(c) { return 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')'; }
-    function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
     var BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
     function thr(x, y) { return (BAYER[y & 3][x & 3] + 0.5) / 16; }
 
-    /* ─── static background, painted once ─── */
     var bg = document.createElement('canvas'); bg.width = W; bg.height = H;
-    var b = bg.getContext('2d');
-    var tips = [];                                  // aerial lights that blink
+    var b = bg.getContext('2d'), tips = [];
+    function rect(c, x, y, w, h) { b.fillStyle = c; b.fillRect(x | 0, y | 0, w | 0, h | 0); }
 
-    function rect(c, x, y, w, h) { b.fillStyle = typeof c === 'string' ? c : css(c); b.fillRect(x | 0, y | 0, w | 0, h | 0); }
-
-    function paintSky() {
-      var stops = ['#05030c', '#0d0822', '#1a0e40', '#34145a', '#6a1a6c', '#a62a70', '#e0553f'].map(hex);
+    function sky() {
+      var stops = ['#06070f', '#0b0e22', '#151337', '#26164a', '#431a58', '#6d2563'].map(hex);
       var img = b.createImageData(W, ST), n = stops.length;
       for (var y = 0; y < ST; y++) {
-        var pos = Math.pow(y / (ST - 1), 1.35) * (n - 1), i = Math.min(n - 2, Math.floor(pos)), f = pos - i;
+        var pos = Math.pow(y / (ST - 1), 1.25) * (n - 1), i = Math.min(n - 2, Math.floor(pos)), f = pos - i;
         for (var x = 0; x < W; x++) {
           var c = f > thr(x, y) ? stops[i + 1] : stops[i], k = (y * W + x) * 4;
           img.data[k] = c[0]; img.data[k + 1] = c[1]; img.data[k + 2] = c[2]; img.data[k + 3] = 255;
@@ -334,156 +373,61 @@
       }
       b.putImageData(img, 0, 0);
       var r = rng(7);
-      for (var s = 0; s < 34; s++) rect(r() < .5 ? '#5a4a90' : '#8f86c8', r() * W, r() * 34, 1, 1);
+      for (var s = 0; s < 26; s++) rect('#4b4580', r() * W, r() * 22, 1, 1);
     }
-
-    function skyline(color, minH, maxH, minW, maxW, winP, seed, winCols) {
+    function skyline(color, minH, maxH, minW, maxW, winP, seed, cols) {
       var r = rng(seed), x = -4;
       while (x < W) {
         var w = minW + (r() * (maxW - minW) | 0), h = minH + (r() * (maxH - minH) | 0), top = ST - h;
         rect(color, x, top, w, h);
         var d = r();
-        if (d < .28) { rect(color, x + (w >> 1), top - 7, 1, 7); tips.push([x + (w >> 1), top - 8]); }
-        else if (d < .45) { rect(color, x + 1, top - 3, w - 2, 3); }
-        else if (d < .55) { rect(color, x, top - 2, w, 2); rect(color, x + 2, top - 4, 3, 2); }
-        if (winP) for (var wy = top + 3; wy < ST - 4; wy += 4)
+        if (d < .3) { rect(color, x + (w >> 1), top - 6, 1, 6); tips.push([x + (w >> 1), top - 7]); }
+        else if (d < .5) rect(color, x + 1, top - 2, w - 2, 2);
+        if (winP) for (var wy = top + 3; wy < ST - 3; wy += 4)
           for (var wx = x + 2; wx < x + w - 2; wx += 3)
-            if (r() < winP) rect(winCols[r() * winCols.length | 0], wx, wy, 1, 2);
+            if (r() < winP) rect(cols[r() * cols.length | 0], wx, wy, 1, 2);
         x += w + (r() * 2 | 0);
       }
     }
-
-    function lamp(x) {
-      var glow = mix([12, 8, 32], hex('#19f1ff'), .35);
-      for (var yy = ST - 44; yy <= ST + 6; yy++)
-        for (var xx = x - 14; xx <= x + 14; xx++) {
-          var dx = Math.abs(xx - x), dy = yy - (ST - 40);
-          var d = Math.sqrt(dx * dx * 1.6 + dy * dy * .25), v = Math.max(0, 1 - d / 15) * .3;
-          if (v > thr(xx, yy)) rect(glow, xx, yy, 1, 1);
-        }
-      rect('#0a0716', x, ST - 40, 1, 40);
-      rect('#0a0716', x - 2, ST - 41, 5, 2);
-      rect('#bffaff', x - 1, ST - 39, 3, 1);
-    }
-
-    function facade(p) {
-      var s = p.scene, a = hex(p.accent), dim = p.status === 'legacy' ? .55 : 1;
-      var x = s.x, w = s.w, top = ST - s.h, dark = [15, 10, 34];
-      rect('#030208', x - 1, top - 1, w + 2, s.h + 1);
-      rect(dark, x, top, w, s.h);
-      rect(mix(dark, a, .6 * dim), x, top, 1, s.h);           // neon spill on both edges
-      rect(mix(dark, a, .6 * dim), x + w - 1, top, 1, s.h);
-      rect(mix(dark, a, .15 * dim), x + 1, top, 1, s.h);
-      // sign board (the HTML sign sits on top of it)
-      rect('#030208', x + 3, top + 3, w - 6, s.signH);
-      var edge = mix([30, 20, 60], a, .9 * dim);
-      rect(edge, x + 3, top + 3, w - 6, 1); rect(edge, x + 3, top + 2 + s.signH, w - 6, 1);
-      rect(edge, x + 3, top + 3, 1, s.signH); rect(edge, x + w - 4, top + 3, 1, s.signH);
-      // upper floors
-      var r = rng(p.id.length * 31 + w);
-      var winTop = top + s.signH + 8, winBot = ST - 30;
-      for (var wy = winTop; wy + 5 <= winBot; wy += 9)
-        for (var wx = x + 6; wx + 6 <= x + w - 5; wx += 9) {
-          var lit = r() < (.5 * dim + .12);
-          rect(lit ? mix([20, 14, 40], a, (.35 + r() * .35) * dim) : [8, 5, 20], wx, wy, 6, 5);
-          rect([3, 2, 8], wx, wy + 5, 6, 1);
-        }
-      // awning
-      var ay = ST - 28;
-      for (var ax = x + 1; ax < x + w - 1; ax += 4) {
-        rect(((ax - x) / 4 | 0) % 2 ? [20, 12, 40] : mix([20, 12, 40], a, .8 * dim), ax, ay, Math.min(4, x + w - 1 - ax), 4);
-      }
-      rect('#030208', x + 1, ay + 4, w - 2, 1);
-      // shop window with a dithered interior glow
-      var wx0 = x + 5, ww = Math.round(w * .5), wy0 = ST - 22, wh = 20;
-      rect('#030208', wx0 - 1, wy0 - 1, ww + 2, wh + 1);
-      for (var yy = 0; yy < wh; yy++) for (var xx = 0; xx < ww; xx++) {
-        var g = (.12 + .5 * (yy / wh)) * dim;
-        rect(g > thr(xx + wx0, yy + wy0) ? mix([8, 5, 22], a, .42) : [8, 5, 22], wx0 + xx, wy0 + yy, 1, 1);
-      }
-      if (p.motif === 'arcade') {                 // cabinets
-        var cx = wx0 + 4;
-        [['#ff2e88', 14], ['#19f1ff', 17], ['#ffb000', 13], ['#ff2e88', 15]].forEach(function (c, i) {
-          if (cx + 11 > wx0 + ww) return;
-          rect('#0a0618', cx, ST - 2 - c[1], 10, c[1]);
-          rect('#1a1038', cx, ST - 2 - c[1], 1, c[1]);
-          rect(c[0], cx + 2, ST - c[1], 6, 5);
-          rect('#fff', cx + 3 + (i % 2), ST - c[1] + 1, 1, 1);
-          rect('#2a1c5a', cx + 2, ST - c[1] + 7, 6, 2);
-          cx += 12 + (i % 2);
-        });
-      } else if (p.motif === 'starters') {        // the 2x2 board
-        var bx = wx0 + 3, by = wy0 + 4;
-        for (var q = 0; q < 4; q++) {
-          var qx = bx + (q % 2) * 18, qy = by + (q >> 1) * 8;
-          if (qx + 16 > wx0 + ww) continue;
-          rect('#bffaff', qx, qy, 15, 1); rect('#bffaff', qx, qy + 6, 15, 1);
-          rect('#bffaff', qx, qy, 1, 7); rect('#bffaff', qx + 14, qy, 1, 7);
-          rect('#19f1ff', qx + 5, qy + 3, 5, 1);
-        }
-      } else {                                    // old terminal with a hexagon
-        var hx = wx0 + (ww >> 1), hy = wy0 + 10, c2 = mix([8, 5, 22], a, .8);
-        [[-4, -6, 8, 1], [-6, -5, 2, 1], [4, -5, 2, 1], [-7, -4, 1, 8], [6, -4, 1, 8], [-6, 4, 2, 1], [4, 4, 2, 1], [-4, 5, 8, 1]]
-          .forEach(function (q) { rect(c2, hx + q[0], hy + q[1], q[2], q[3]); });
-      }
-      // door
-      var dx = x + Math.round(w * .62), dw = w - Math.round(w * .62) - 5;
-      rect('#030208', dx - 1, ST - 23, dw + 2, 23);
-      rect([10, 6, 26], dx, ST - 22, dw, 22);
-      rect(mix([10, 6, 26], a, .7 * dim), dx + (dw >> 1), ST - 22, 1, 22);
-      rect(mix([10, 6, 26], a, .55 * dim), dx + 2, ST - 14, 2, 1);
-      // wet-street reflection
-      for (var ry = ST + 1; ry < H; ry++) for (var rx = x + 3; rx < x + w - 3; rx++) {
-        var v = (1 - (ry - ST) / (H - ST)) * .55 * dim * (((rx * 7 + ry * 3) % 5) < 3 ? 1 : .55);
-        if (v > thr(rx, ry)) rect(mix([10, 6, 26], a, .6), rx, ry, 1, 1);
+    function paint() {
+      sky();
+      skyline('#171232', 12, 34, 10, 22, .03, 11, ['#3b2a6e']);
+      skyline('#0e0b22', 16, 44, 12, 26, .09, 23, ['#22e3ff', '#ff3d8b', '#ffb000', '#6c5cff']);
+      rect('#07060f', 0, ST, W, H - ST);
+      rect('#1e1842', 0, ST, W, 1);
+      var r = rng(5);                                   // faint neon reflections in the wet street
+      for (var k = 0; k < 14; k++) {
+        var c = [ '#22e3ff', '#ff3d8b', '#ffb000' ][k % 3], x = r() * W;
+        for (var yy = ST + 1; yy < H; yy++) if ((1 - (yy - ST) / (H - ST)) * .5 > thr(x | 0, yy)) rect(c, x, yy, 2, 1);
       }
     }
 
-    function street() {
-      rect('#0a0716', 0, ST, W, H - ST);
-      rect('#241a4a', 0, ST, W, 1);
-      for (var x = 0; x < W; x += 2) rect('#120c2a', x, ST + 1 + ((x >> 1) % 3 === 0 ? 1 : 0), 1, 1);
-      for (var k = 0; k < 18; k++) rect('#1c1440', (k * 19 + 6) % W, ST + 6 + (k % 4) * 3, 7 + k % 5, 1);
-    }
-
-    function build() {
-      paintSky();
-      skyline('#1a0d38', 16, 56, 10, 24, .03, 11, ['#4a2a7a', '#6a3a9a']);
-      skyline('#110a28', 22, 66, 12, 28, .12, 23, ['#ffb000', '#19f1ff', '#ff2e88', '#7a5cff', '#ffb000']);
-      street();
-      lamp(101); lamp(227);
-      P.forEach(function (p) { if (p.scene) facade(p); });
-    }
-
-    /* ─── animation: rain, blinking aerial lights, a slow flyer (~15 fps) ─── */
     var drops = [], rr = rng(99), raf = 0, last = 0;
-    for (var i = 0; i < 70; i++) drops.push({ x: rr() * (W + 20), y: rr() * H, v: 2 + rr() * 2.2 });
-
+    for (var i = 0; i < 40; i++) drops.push({ x: rr() * (W + 20), y: rr() * H, v: 1.6 + rr() * 1.8 });
     function draw(now) {
       var t = now / 1000;
       ctx.drawImage(bg, 0, 0);
       tips.forEach(function (tp, i) {
-        if (((t * 0.9 + i * .37) % 1) < .35) { ctx.fillStyle = '#ff3b3b'; ctx.fillRect(tp[0], tp[1], 1, 1); }
+        if (((t * 0.8 + i * .41) % 1) < .3) { ctx.fillStyle = '#ff4a4a'; ctx.fillRect(tp[0], tp[1], 1, 1); }
       });
-      var fx = ((t * 7) % (W + 60)) - 30;           // flyer with a trail
-      ctx.fillStyle = 'rgba(255,176,0,.25)'; ctx.fillRect((fx - 8) | 0, 22, 8, 1);
-      ctx.fillStyle = '#0a0716'; ctx.fillRect(fx | 0, 21, 6, 2);
-      ctx.fillStyle = '#fff'; ctx.fillRect((fx | 0) + 5, 21, 1, 1);
-      ctx.fillStyle = (t % 1) < .5 ? '#ff2e88' : '#19f1ff'; ctx.fillRect(fx | 0, 22, 1, 1);
-      ctx.fillStyle = 'rgba(170,190,255,.38)';      // rain
+      var fx = ((t * 6) % (W + 60)) - 30;               // a slow flyer
+      ctx.fillStyle = 'rgba(255,176,0,.22)'; ctx.fillRect((fx - 7) | 0, 14, 7, 1);
+      ctx.fillStyle = '#05050c'; ctx.fillRect(fx | 0, 13, 5, 2);
+      ctx.fillStyle = '#fff'; ctx.fillRect((fx | 0) + 4, 13, 1, 1);
+      ctx.fillStyle = (t % 1) < .5 ? '#ff3d8b' : '#22e3ff'; ctx.fillRect(fx | 0, 14, 1, 1);
+      ctx.fillStyle = 'rgba(170,190,255,.28)';
       drops.forEach(function (d) {
         ctx.fillRect(d.x | 0, d.y | 0, 1, 3);
-        d.y += d.v; d.x -= d.v * .35;
+        d.y += d.v; d.x -= d.v * .3;
         if (d.y > H) { d.y = -4; d.x = Math.random() * (W + 20); }
       });
     }
     function loop(now) {
-      if (now - last > 66) { last = now; draw(now); }
+      if (now - last > 70) { last = now; draw(now); }
       raf = requestAnimationFrame(loop);
     }
-
-    build();
-    if (reduce) { draw(12000); }
+    paint();
+    if (reduce) draw(9000);
     else {
       raf = requestAnimationFrame(loop);
       document.addEventListener('visibilitychange', function () {
@@ -492,70 +436,53 @@
       });
     }
 
-    /* ─── HTML layer: buildings you can click, project rows, cartridges ─── */
-    var spots = document.getElementById('spots'), rows = document.getElementById('rows');
-    var target = document.getElementById('target'), els = {};
-    rows.innerHTML = '';
-
-    function say(text, id) {
-      target.textContent = text || '';
-      Object.keys(els).forEach(function (k) {
-        els[k].forEach(function (e) { e.classList.toggle('hot', k === id); });
-      });
+    /* ───────── project cards ───────── */
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
     }
-    function wire(el, p) {
-      el.addEventListener('mouseenter', function () { say(p.title.toUpperCase(), p.id); });
-      el.addEventListener('focus', function () { say(p.title.toUpperCase(), p.id); });
-      el.addEventListener('mouseleave', function () { say('', null); });
-      el.addEventListener('blur', function () { say('', null); });
+    function thumb(src, alt, status, label) {
+      var t = el('span', 'thumb'), img = document.createElement('img');
+      img.src = src; img.alt = alt; img.width = 800; img.height = 450; img.loading = 'lazy'; img.decoding = 'async';
+      t.appendChild(img);
+      if (label) t.appendChild(el('span', 'chip ' + (status === 'live' ? 'live' : ''), label));
+      return t;
     }
 
+    var box = document.getElementById('projects');
+    box.innerHTML = '';
     P.forEach(function (p, i) {
-      els[p.id] = [];
-      if (p.scene) {
-        var s = p.scene, a = document.createElement('a');
-        a.className = 'spot' + (p.status === 'legacy' ? ' legacy' : '');
-        a.href = p.url;
-        a.setAttribute('aria-label', p.title);
-        a.style.cssText = '--a:' + p.accent + ';left:' + (s.x / W * 100) + '%;top:' + ((ST - s.h) / H * 100) + '%;width:' + (s.w / W * 100) + '%;height:' + (s.h / H * 100) + '%;';
-        var sg = document.createElement('div');
-        sg.className = 'sign';
-        sg.setAttribute('aria-hidden', 'true');
-        sg.style.cssText = 'left:' + (3 / s.w * 100) + '%;top:' + (3 / s.h * 100) + '%;width:' + ((s.w - 6) / s.w * 100) + '%;height:' + (s.signH / s.h * 100) + '%;font-size:' + s.fs + 'cqw;';
-        s.sign.forEach(function (line) { var sp = document.createElement('span'); sp.textContent = line; sg.appendChild(sp); });
-        a.appendChild(sg);
-        spots.appendChild(a);
-        els[p.id].push(a);
-        wire(a, p);
-      }
-
-      var row = document.createElement('a');
-      row.className = 'row';
-      row.href = p.url;
-      row.style.setProperty('--a', p.accent || '#19f1ff');
-      var tags = '';
-      if (p.showGameCount) tags += '<span class="tag count">' + G.length + ' GAMES</span>';
-      tags += '<span class="tag ' + (p.status === 'live' ? 'live' : '') + '">' + (p.status === 'legacy' ? 'ARCHIVE' : 'ONLINE') + '</span>';
-      row.innerHTML = '<span class="n"></span><span class="ti"></span><span class="tags">' + tags + '</span><span class="de"></span>';
-      row.querySelector('.n').textContent = String(i + 1).padStart(2, '0');
-      row.querySelector('.ti').textContent = p.title;
-      row.querySelector('.de').textContent = p.desc;
-      rows.appendChild(row);
-      els[p.id].push(row);
-      wire(row, p);
+      var a = el('a', 'card' + (i === 0 ? ' wide' : '') + (p.status === 'legacy' ? ' legacy' : ''));
+      a.href = p.url;
+      a.appendChild(thumb(p.thumb, 'Screenshot of ' + p.title, p.status, p.status === 'legacy' ? 'Archive' : 'Online'));
+      var body = el('span', 'body');
+      body.appendChild(el('span', 'kind', p.label || ''));
+      body.appendChild(el('h3', null, p.title));
+      body.appendChild(el('p', null, p.desc));
+      if (p.showGameCount) body.appendChild(el('span', 'count', G.length + ' games, one cartridge per topic'));
+      var go = el('span', 'go', p.cta || 'Open'); go.appendChild(document.createTextNode(' ')); go.appendChild(el('i', null, '→'));
+      body.appendChild(go);
+      a.appendChild(body);
+      box.appendChild(a);
     });
 
+    /* ───────── arcade games ───────── */
     var list = document.getElementById('games');
-    G.forEach(function (g, i) {
-      var a = document.createElement('a');
-      a.className = 'cart';
+    G.forEach(function (g) {
+      var a = el('a', 'game');
       a.href = BASE + g.dir + '/';
-      a.innerHTML = '<span class="no"></span><span class="nm"></span><span class="tp"></span>';
-      a.querySelector('.no').textContent = String(i + 1).padStart(2, '0');
-      a.querySelector('.nm').textContent = g.name;
-      a.querySelector('.tp').textContent = g.topic;
+      a.appendChild(thumb('img/game-' + g.dir + '.jpg', 'Screenshot of ' + g.name, '', ''));
+      var m = el('span', 'meta');
+      m.appendChild(el('span', 'nm', g.name)); m.appendChild(document.createElement('br'));
+      m.appendChild(el('span', 'tp', g.topic));
+      a.appendChild(m);
       list.appendChild(a);
     });
+    var more = el('a', 'game more', 'Open the full arcade →');
+    more.href = BASE;
+    list.appendChild(more);
     document.getElementById('arcade-all').href = BASE;
   })();
   </script>

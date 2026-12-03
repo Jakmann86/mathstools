@@ -1,11 +1,11 @@
 // ─────────────────────────────────────────────────────────────
 // Everything on the portfolio comes from this file.
 //
-// PROJECTS  – one entry per project. Every project appears in the list.
-//             If it has a `scene` block it also gets a building in the
-//             picture at the top (x/w/h are in scene pixels, the scene is
-//             320 x 144, the street is at y = 124).
-// GAMES     – the cartridge list for the arcade.
+// PROJECTS  – the big cards at the top. The first one is shown wide.
+// GAMES     – one small card per arcade game.
+//
+// To add a project: copy a block, change the text, drop a screenshot
+// into /img (800 x 450 works well) and point `thumb` at it.
 //
 // Links starting with "/" are relative to the site root, so they work
 // at jakmann86.github.io and at yakhat.com without changes.
@@ -15,42 +15,44 @@ window.PROJECTS = [
   {
     id: 'arcade',
     title: 'Maths Arcade',
-    desc: 'Games that hide real maths inside shooting galleries, bakeries, skate parks and flight sims.',
+    desc: 'Games that hide real maths inside shooting galleries, bakeries, skate parks and flight sims. Built for secondary classes, playable in any browser.',
     url: '/mathsgames/',
+    thumb: 'img/arcade.jpg',
     status: 'live',
-    accent: '#ff2e88',
-    motif: 'arcade',
+    label: 'Games',
+    cta: 'Open the arcade',
     showGameCount: true,
-    scene: { x: 108, w: 110, h: 98, signH: 30, sign: ['MATHS', 'ARCADE'], fs: 3.7 },
   },
   {
     id: 'starters',
     title: 'Maths Starters',
-    desc: 'Four fresh questions for the start of a lesson, sized for the whiteboard. Space reveals the answers.',
+    desc: 'Four fresh questions for the start of a lesson, sized for the whiteboard. Pick topics, set the difficulty, press space for the answers.',
     url: '/maths-starters/',
+    thumb: 'img/starters.jpg',
     status: 'live',
-    accent: '#19f1ff',
-    motif: 'starters',
-    scene: { x: 14, w: 80, h: 76, signH: 25, sign: ['MATHS', 'STARTERS'], fs: 2.65 },
+    label: 'Lesson tool',
+    cta: 'Open the board',
   },
   {
     id: 'starters-old',
     title: 'Old Maths Starters',
-    desc: 'The first version of the starters site. Still online, replaced by the new board.',
+    desc: 'The first version of the starters site, with a scheme-of-work view. Still online, replaced by the new board.',
     url: '/maths_starters/',
+    thumb: 'img/starters-old.jpg',
     status: 'legacy',
-    accent: '#ffb000',
-    motif: 'classic',
-    scene: { x: 236, w: 72, h: 66, signH: 25, sign: ['OLD', 'STARTERS'], fs: 2.35 },
+    label: 'Lesson tool',
+    cta: 'Open old version',
   },
   // ── Add new projects below this line ──
   // {
   //   id: 'my-project',
   //   title: 'Project name',
-  //   desc: 'One sentence.',
+  //   desc: 'One or two sentences.',
   //   url: '/some-repo/',
+  //   thumb: 'img/my-project.jpg',
   //   status: 'live',          // 'live' | 'legacy'
-  //   accent: '#39ff88',
+  //   label: 'Board game',
+  //   cta: 'Open it',
   // },
 ];
 
@@ -70,5 +72,6 @@ window.GAMES = [
   { name: 'mx + Cannon',          topic: 'Straight-line graphs',      dir: 'mx-plus-cannon' },
 ];
 
-// Where the arcade lives (used to build each game's link).
+// Where the arcade lives. A game's link is BASE + dir + '/',
+// and its thumbnail is img/game-<dir>.jpg.
 window.ARCADE_BASE = '/mathsgames/';

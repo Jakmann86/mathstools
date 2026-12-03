@@ -1,6 +1,6 @@
-# Jakmann's Maths Projects
+# Yak Hat Education
 
-Portfolio and launch page for my maths projects: the Maths Arcade, Maths Starters and the classic Maths Starters.
+Portfolio and launch page for Yak Hat Education: the Maths Arcade, Maths Starters and the classic Maths Starters.
 
 Plain HTML, no build step.
 
@@ -8,13 +8,12 @@ Plain HTML, no build step.
 
 Everything on the page comes from `projects.js`.
 
-- **New project:** copy a block in `PROJECTS`, change the text and link, save. It appears in the project list.
-- **Give it a building:** add a `scene` block (`x`, `w`, `h` in scene pixels; the scene is 320 x 144 and the street is at y = 124). Free gaps on the street are roughly x 94-108 and 218-236, so a fourth building needs the others nudged.
-- **New arcade game:** add a line to `GAMES`.
+- **New project:** copy a block in `PROJECTS`, change the text and link, and add a screenshot to `img/` (800 x 450 works well). The first project is shown wide.
+- **New arcade game:** add a line to `GAMES` and a screenshot called `img/game-<folder-name>.jpg`.
 
 Links start with `/` so they work on both `jakmann86.github.io` and `yakhat.com`.
 
-The street scene is drawn in code (`index.html`), not an image, so there is nothing to export or replace.
+The skyline banner is drawn in code (`index.html`), so there is no image to replace.
 
 ## Where things live
 
