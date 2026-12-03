@@ -1,821 +1,495 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maths Resource Hub</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap"
-    rel="stylesheet">
+  <title>Jakmann's Maths Projects</title>
+  <meta name="description" content="Games, starters and tools built for the maths classroom.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f1a'/%3E%3Cpath d='M16 5l9.5 5.5v11L16 27l-9.5-5.5v-11z' fill='none' stroke='%2300c4a0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ffd84d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0b0f1a;
       --surface: #131928;
-      --border: rgba(255, 255, 255, 0.07);
+      --surface-2: #1a2236;
+      --border: rgba(255, 255, 255, 0.08);
       --text: #e8eaf0;
-      --muted: #6b7696;
-      --y7: #00c4a0;
-      --y8: #4d9eff;
-      --y9: #c97aff;
-      --y10: #ff8c42;
-      --y11: #ff4d6d;
-      --y12: #ffd84d;
-      --arcade: #ffd84d;
+      --muted: #8d97b5;
+      --teal: #00c4a0;
+      --yellow: #ffd84d;
+      --radius: 18px;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* HEADER */
-    header {
-      padding: 40px 60px 32px;
-      border-bottom: 1px solid var(--border);
+    /* faint graph-paper grid behind everything */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 85%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    a { color: inherit; }
+    a:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    /* ── top bar ── */
+    .top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
+      padding: 28px 0 0;
     }
-
-    .header-left h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1;
-    }
-
-    .header-left h1 span {
-      color: var(--y7);
-    }
-
-    .header-left p {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 6px;
-      letter-spacing: 0.04em;
-    }
-
-    .arcade-btn {
+    .mark {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(255, 216, 77, 0.1);
-      border: 1.5px solid rgba(255, 216, 77, 0.35);
-      color: var(--arcade);
-      border-radius: 10px;
-      padding: 10px 20px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      gap: 12px;
       font-family: 'Syne', sans-serif;
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      transition: background 0.2s, border-color 0.2s;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .arcade-btn:hover {
-      background: rgba(255, 216, 77, 0.18);
-      border-color: rgba(255, 216, 77, 0.6);
-    }
-
-    .starters-btn {
-      background: rgba(0, 196, 160, 0.1);
-      border-color: rgba(0, 196, 160, 0.35);
-      color: var(--y7);
-    }
-
-    .starters-btn:hover {
-      background: rgba(0, 196, 160, 0.18);
-      border-color: rgba(0, 196, 160, 0.6);
-    }
-
-    .arcade-icon {
-      font-size: 1.1rem;
-    }
-
-    /* MAIN */
-    main {
-      padding: 40px 60px 80px;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    /* TABS */
-    .year-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 36px;
-      flex-wrap: wrap;
-    }
-
-    .year-tab {
-      padding: 8px 22px;
-      border-radius: 100px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      font-family: 'Syne', sans-serif;
-      cursor: pointer;
-      border: 1.5px solid transparent;
-      background: var(--surface);
-      color: var(--muted);
-      transition: all 0.2s;
-      letter-spacing: 0.04em;
-    }
-
-    .year-tab:hover {
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .year-tab.active[data-year="7"] { background: rgba(0, 196, 160, 0.12); border-color: var(--y7); color: var(--y7); }
-    .year-tab.active[data-year="8"] { background: rgba(77, 158, 255, 0.12); border-color: var(--y8); color: var(--y8); }
-    .year-tab.active[data-year="9"] { background: rgba(201, 122, 255, 0.12); border-color: var(--y9); color: var(--y9); }
-    .year-tab.active[data-year="10"] { background: rgba(255, 140, 66, 0.12); border-color: var(--y10); color: var(--y10); }
-    .year-tab.active[data-year="11"] { background: rgba(255, 77, 109, 0.12); border-color: var(--y11); color: var(--y11); }
-    .year-tab.active[data-year="12"] { background: rgba(255, 216, 77, 0.12); border-color: var(--y12); color: var(--y12); }
-
-    /* PANELS */
-    .year-panel { display: none; }
-    .year-panel.active { display: block; }
-
-    /* YEAR HEADER */
-    .year-header {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .year-badge {
-      font-family: 'Syne', sans-serif;
-      font-size: 2.8rem;
       font-weight: 800;
-      line-height: 1;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      text-decoration: none;
     }
-
-    .y7-color  { color: var(--y7); }
-    .y8-color  { color: var(--y8); }
-    .y9-color  { color: var(--y9); }
-    .y10-color { color: var(--y10); }
-    .y11-color { color: var(--y11); }
-    .y12-color { color: var(--y12); }
-
-    .year-subtitle {
-      font-size: 0.8rem;
+    .mark svg { width: 30px; height: 30px; }
+    .top a.gh {
+      font-size: 0.82rem;
       color: var(--muted);
-      letter-spacing: 0.06em;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: color .2s, border-color .2s;
+    }
+    .top a.gh:hover { color: var(--text); border-color: rgba(255,255,255,.25); }
+
+    /* ── hero ── */
+    .hero { padding: 84px 0 56px; max-width: 760px; }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(100deg, var(--yellow), #ff8c42 55%, #ff4d6d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lede {
+      margin-top: 22px;
+      max-width: 560px;
+      font-size: 1.1rem;
+      color: var(--muted);
     }
 
-    /* UNIT GRID */
-    .unit-grid {
+    /* ── project cards ── */
+    h2.section {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
-    /* UNIT CARD */
-    .unit-card {
+    .card {
+      --accent: var(--teal);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 320px;
+      padding: 28px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius);
+      text-decoration: none;
       overflow: hidden;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
     }
-
-    .unit-card:hover { transform: translateY(-2px); }
-    .unit-card[data-year="7"]:hover  { border-color: rgba(0, 196, 160, 0.3); }
-    .unit-card[data-year="8"]:hover  { border-color: rgba(77, 158, 255, 0.3); }
-    .unit-card[data-year="9"]:hover  { border-color: rgba(201, 122, 255, 0.3); }
-    .unit-card[data-year="10"]:hover { border-color: rgba(255, 140, 66, 0.3); }
-    .unit-card[data-year="11"]:hover { border-color: rgba(255, 77, 109, 0.3); }
-    .unit-card[data-year="12"]:hover { border-color: rgba(255, 216, 77, 0.3); }
-
-    .unit-header {
-      padding: 18px 20px 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: auto -20% -60% -20%;
+      height: 70%;
+      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%);
+      opacity: 0.55;
+      transition: opacity .3s ease;
+      pointer-events: none;
     }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+    .card:hover::after { opacity: 1; }
 
-    .unit-number {
+    .card.wide { grid-column: span 2; }
+
+    .card .motif {
+      width: 100%;
+      max-width: 220px;
+      height: 96px;
+      margin-bottom: 22px;
+    }
+    .card.wide .motif { max-width: 300px; }
+
+    .card .kind {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .card h3 {
       font-family: 'Syne', sans-serif;
-      font-size: 0.7rem;
+      font-weight: 800;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 8px 0 12px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.97rem;
+      max-width: 46ch;
+      position: relative;
+      z-index: 1;
+    }
+    .card .go {
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+      padding-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+    .card .go span { transition: transform .2s ease; }
+    .card:hover .go span { transform: translateX(5px); }
+
+    .badge {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      z-index: 2;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 100px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .un-y7  { background: rgba(0, 196, 160, 0.12); color: var(--y7); }
-    .un-y8  { background: rgba(77, 158, 255, 0.12); color: var(--y8); }
-    .un-y9  { background: rgba(201, 122, 255, 0.12); color: var(--y9); }
-    .un-y10 { background: rgba(255, 140, 66, 0.12); color: var(--y10); }
-    .un-y11 { background: rgba(255, 77, 109, 0.12); color: var(--y11); }
-    .un-y12 { background: rgba(255, 216, 77, 0.12); color: var(--y12); }
-
-    .unit-name {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--text);
-    }
-
-    /* TOOLS */
-    .tools-list {
-      padding: 0 20px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .tool-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid transparent;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.82rem;
-      transition: background 0.15s, border-color 0.15s;
-      cursor: pointer;
-    }
-
-    .tool-item:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: var(--border);
-    }
-
-    .tool-icon  { font-size: 0.95rem; flex-shrink: 0; }
-    .tool-label { flex: 1; font-weight: 400; }
-
-    .tool-tag {
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 100px;
-    }
-
-    .tag-pres  { background: rgba(0, 196, 160, 0.15); color: var(--y7); }
-    .tag-inter { background: rgba(77, 158, 255, 0.15); color: var(--y8); }
-    .tag-game  { background: rgba(255, 216, 77, 0.15); color: var(--arcade); }
-    .tag-soon  { background: rgba(255, 255, 255, 0.05); color: var(--muted); }
-
-    .empty-slot {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
       color: var(--muted);
-      font-style: italic;
-      opacity: 0.6;
+      background: rgba(11, 15, 26, 0.6);
     }
+    .badge.live { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 
-    .unit-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 0 20px 14px;
+    .card.soon {
+      background: transparent;
+      border: 1.5px dashed rgba(255, 255, 255, 0.14);
+      cursor: default;
+      justify-content: center;
+      align-items: flex-start;
     }
+    .card.soon { grid-column: span 2; min-height: 0; }
+    .card.soon:hover { transform: none; border-color: rgba(255, 255, 255, 0.14); }
+    .card.soon::after { display: none; }
+    .card.soon h3 { font-size: 1.25rem; color: var(--muted); }
 
-    /* COMING SOON */
-    .coming-soon-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 60px 40px;
-      text-align: center;
-      max-width: 500px;
-    }
-
-    .coming-soon-panel .cs-icon { font-size: 3rem; margin-bottom: 16px; }
-    .coming-soon-panel h3 { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; color: var(--y10); }
-    .coming-soon-panel p  { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
-
-    /* LEGEND */
-    .legend {
+    /* ── arcade strip ── */
+    .arcade { padding: 72px 0 0; }
+    .arcade-head {
       display: flex;
-      gap: 20px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
-      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+    .arcade-head h2.section { margin: 0; }
+    .arcade-head a {
+      font-size: 0.85rem;
+      color: var(--yellow);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .arcade-head a:hover { text-decoration: underline; }
+
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .game {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .game:hover {
+      background: var(--surface-2);
+      border-color: rgba(255, 216, 77, 0.45);
+      transform: translateY(-2px);
+    }
+    .game .sym {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      color: var(--yellow);
+      background: rgba(255, 216, 77, 0.08);
       border-radius: 10px;
-      width: fit-content;
+    }
+    .game .name { font-weight: 600; font-size: 0.93rem; line-height: 1.25; }
+    .game .topic { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── footer ── */
+    footer {
+      margin-top: 96px;
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    /* ── motion ── */
+    @media (prefers-reduced-motion: no-preference) {
+      .rise { opacity: 0; transform: translateY(14px); animation: rise .6s ease forwards; }
+      @keyframes rise { to { opacity: 1; transform: none; } }
     }
 
-    .legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; color: var(--muted); }
-    .legend-dot  { width: 8px; height: 8px; border-radius: 50%; }
-
-    @media (max-width:700px) {
-      header, main { padding-left: 24px; padding-right: 24px; }
-      .unit-grid { grid-template-columns: 1fr; }
+    /* ── small screens ── */
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+      .card.wide { grid-column: span 2; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 18px; }
+      .hero { padding: 56px 0 40px; }
+      .grid { grid-template-columns: 1fr; }
+      .card.wide, .card.soon { grid-column: auto; }
+      .card { min-height: 0; padding: 24px; }
+      .top a.gh { display: none; }
     }
   </style>
 </head>
-
 <body>
-
-  <header>
-    <div class="header-left">
-      <h1>Maths <span>Resource</span> Hub</h1>
-      <p>NORTHLANDS · Instituto del Norte Nordelta · 2025</p>
-    </div>
-    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-      <a class="arcade-btn" href="https://jakmann86.github.io/mathsgames" target="_blank">
-        <span class="arcade-icon">🕹️</span> Maths Arcade
+  <div class="wrap">
+    <header class="top">
+      <a class="mark" href="./" aria-label="Jakmann's Maths Projects, home">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3.5l10.5 6v13L16 28.5l-10.5-6v-13z" fill="none" stroke="#00c4a0" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="3.2" fill="#ffd84d"/>
+        </svg>
+        Jakmann
       </a>
-      <a class="arcade-btn starters-btn" href="https://jakmann86.github.io/maths-starters" target="_blank">
-        <span class="arcade-icon">🚀</span> Maths Starters
-      </a>
-    </div>
-  </header>
+      <a class="gh" href="https://github.com/Jakmann86" rel="noopener">GitHub</a>
+    </header>
 
-  <main>
+    <main>
+      <section class="hero rise">
+        <p class="eyebrow">Maths projects</p>
+        <h1>Maths you can <em>play</em>, project and present.</h1>
+        <p class="lede">Games, lesson starters and classroom tools I build for my own maths lessons. Everything here is free to use and works in a browser.</p>
+      </section>
 
-    <div class="year-tabs">
-      <button class="year-tab active" data-year="7"  onclick="showYear(7,this)">Year 7</button>
-      <button class="year-tab"        data-year="8"  onclick="showYear(8,this)">Year 8</button>
-      <button class="year-tab"        data-year="9"  onclick="showYear(9,this)">Year 9</button>
-      <button class="year-tab"        data-year="10" onclick="showYear(10,this)">Year 10</button>
-      <button class="year-tab"        data-year="11" onclick="showYear(11,this)">Year 11</button>
-      <button class="year-tab"        data-year="12" onclick="showYear(12,this)">Year 12</button>
-    </div>
-
-    <div class="legend">
-      <div class="legend-item"><div class="legend-dot" style="background:#00c4a0"></div> Presentation</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#4d9eff"></div> Interactive Tool</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#ffd84d"></div> Game</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#444"></div> Coming Soon</div>
-    </div>
-
-    <!-- ═══ YEAR 7 ═══ -->
-    <div class="year-panel active" id="panel-7">
-      <div class="year-header">
-        <div class="year-badge y7-color">Year 7</div>
-        <div class="year-subtitle">1er año ES · Natural Numbers → Statistics</div>
-      </div>
-      <div class="unit-grid">
-
-        <div class="unit-card" data-year="7">
-          <div class="unit-header"><span class="unit-number un-y7">Unit 1</span>
-            <div class="unit-name">Natural Numbers</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list">
-            <a class="tool-item" href="year7/unit1/first-lesson-whiteboard.html" target="_blank">
-              <span class="tool-icon">📋</span><span class="tool-label">First Lesson – Mini Whiteboard Activity</span><span class="tool-tag tag-pres">Presentation</span>
-            </a>
-            <a class="tool-item" href="year7/unit1/do-nows.html" target="_blank">
-              <span class="tool-icon">📝</span><span class="tool-label">Do Nows – 16 Warm-Up Slides (64 Questions)</span><span class="tool-tag tag-pres">Presentation</span>
-            </a>
-            <a class="tool-item" href="year7/unit1/divisibility-practice.html" target="_blank">
-              <span class="tool-icon">🎮</span><span class="tool-label">Divisibility Practice – Missing Digit Game</span><span class="tool-tag tag-inter">Interactive</span>
-            </a>
-          </div>
+      <section aria-labelledby="projects-h">
+        <h2 class="section" id="projects-h">Projects</h2>
+        <div class="grid" id="projects">
+          <noscript>
+            <ul>
+              <li><a href="/mathsgames/">Maths Arcade</a></li>
+              <li><a href="/maths-starters/">Maths Starters</a></li>
+              <li><a href="/maths_starters/">Maths Starters (classic)</a></li>
+            </ul>
+          </noscript>
         </div>
+      </section>
 
-        <div class="unit-card" data-year="7">
-          <div class="unit-header"><span class="unit-number un-y7">Unit 2</span>
-            <div class="unit-name">Integers</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
+      <section class="arcade" aria-labelledby="games-h">
+        <div class="arcade-head">
+          <h2 class="section" id="games-h">Jump straight into a game</h2>
+          <a id="arcade-all" href="/mathsgames/">See the whole arcade &rarr;</a>
         </div>
+        <div class="games" id="games"></div>
+      </section>
+    </main>
 
-        <div class="unit-card" data-year="7">
-          <div class="unit-header"><span class="unit-number un-y7">Unit 3</span>
-            <div class="unit-name">Introduction to Algebra</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
+    <footer>
+      <span>Built by Jakmann. New things get added as they get made.</span>
+      <a href="https://github.com/Jakmann86" rel="noopener">github.com/Jakmann86</a>
+    </footer>
+  </div>
 
-        <div class="unit-card" data-year="7">
-          <div class="unit-header"><span class="unit-number un-y7">Unit 4</span>
-            <div class="unit-name">Geometry, Perimeter, Area & Pythagoras</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="7">
-          <div class="unit-header"><span class="unit-number un-y7">Unit 5</span>
-            <div class="unit-name">Fractions & Decimals</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="7">
-          <div class="unit-header"><span class="unit-number un-y7">Unit 6</span>
-            <div class="unit-name">Direct Proportionality & Ratio</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="7">
-          <div class="unit-header"><span class="unit-number un-y7">Unit 7</span>
-            <div class="unit-name">Statistics</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ═══ YEAR 8 ═══ -->
-    <div class="year-panel" id="panel-8">
-      <div class="year-header">
-        <div class="year-badge y8-color">Year 8</div>
-        <div class="year-subtitle">2do año ES · Rational Numbers → Transformations</div>
-      </div>
-      <div class="unit-grid">
-
-        <div class="unit-card" data-year="8">
-          <div class="unit-header"><span class="unit-number un-y8">Unit 1</span>
-            <div class="unit-name">Rational Numbers</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list">
-            <a class="tool-item" href="year8/unit1/do-nows.html" target="_blank">
-              <span class="tool-icon">📝</span><span class="tool-label">Do Nows – 17 Warm-Up Slides</span><span class="tool-tag tag-pres">Presentation</span>
-            </a>
-            <a class="tool-item" href="year8/unit1/fraction-decimal-mwb.html" target="_blank">
-              <span class="tool-icon">🔢</span><span class="tool-label">Decimals &amp; Fractions · MWB Activity</span><span class="tool-tag tag-inter">Interactive</span>
-            </a>
-          </div>
-        </div>
-
-         <div class="unit-card" data-year="8">
-          <div class="unit-header"><span class="unit-number un-y8">Unit 2</span>
-            <div class="unit-name">Algebra – Expressions & Equations</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list">
-            <a class="tool-item" href="year8/unit2/do-nows.html" target="_blank">
-              <span class="tool-icon">📝</span><span class="tool-label">Do Nows – Warm-Up Slides</span><span class="tool-tag tag-pres">Presentation</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="unit-card" data-year="8">
-          <div class="unit-header"><span class="unit-number un-y8">Unit 3</span>
-            <div class="unit-name">Area & Volume</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="8">
-          <div class="unit-header"><span class="unit-number un-y8">Unit 4</span>
-            <div class="unit-name">Angles</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="8">
-          <div class="unit-header"><span class="unit-number un-y8">Unit 5</span>
-            <div class="unit-name">Equation of a Line</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="8">
-          <div class="unit-header"><span class="unit-number un-y8">Unit 6</span>
-            <div class="unit-name">Functions & Linear Functions</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="8">
-          <div class="unit-header"><span class="unit-number un-y8">Unit 7</span>
-            <div class="unit-name">Probability of Simple Events</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="8">
-          <div class="unit-header"><span class="unit-number un-y8">Unit 8</span>
-            <div class="unit-name">Transformations in the Plane</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ═══ YEAR 9 ═══ -->
-    <div class="year-panel" id="panel-9">
-      <div class="year-header">
-        <div class="year-badge y9-color">Year 9</div>
-        <div class="year-subtitle">3er año ES · IGCSE International Mathematics (0607)</div>
-      </div>
-      <div class="unit-grid">
-
-        <div class="unit-card" data-year="9">
-          <div class="unit-header"><span class="unit-number un-y9">Unit 1</span>
-            <div class="unit-name">Real Numbers, Powers & Radicals</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list">
-            <a class="tool-item" href="year9/unit1/do-nows.html" target="_blank">
-              <span class="tool-icon">📝</span><span class="tool-label">Do Nows 1–9 · Warm-Up Slides</span><span class="tool-tag tag-pres">Presentation</span>
-            </a>
-            <a class="tool-item" href="year9/unit1/estimating-roots.html" target="_blank">
-              <span class="tool-icon">√</span><span class="tool-label">Estimating Roots · MWB Activity</span><span class="tool-tag tag-inter">Interactive</span>
-            </a>
-          </div>
-        </div>
-
-        
-        <div class="unit-card" data-year="9">
-          <div class="unit-header"><span class="unit-number un-y9">Unit 2</span>
-            <div class="unit-name">Algebra I – Systems of Equations &amp; Inequalities</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list">
-            <a class="tool-item" href="year9/unit2/do-nows.html" target="_blank">
-              <span class="tool-icon">📝</span><span class="tool-label">Do Nows – 16 Warm-Up Slides (60 Questions)</span><span class="tool-tag tag-pres">Presentation</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="unit-card" data-year="9">
-          <div class="unit-header"><span class="unit-number un-y9">Unit 3</span>
-            <div class="unit-name">Algebra II – Factorisation, Quadratics & Sequences</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list">
-            <a class="tool-item" href="year9/unit3/do-nows.html" target="_blank">
-              <span class="tool-icon">📝</span><span class="tool-label">Do Nows – Warm-Up Slides</span><span class="tool-tag tag-pres">Presentation</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="unit-card" data-year="9">
-          <div class="unit-header"><span class="unit-number un-y9">Unit 4</span>
-            <div class="unit-name">Statistics</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="9">
-          <div class="unit-header"><span class="unit-number un-y9">Unit 5</span>
-            <div class="unit-name">Functions & Linear Functions</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="9">
-          <div class="unit-header"><span class="unit-number un-y9">Unit 6</span>
-            <div class="unit-name">Similarity & Trigonometry</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ═══ YEAR 10 ═══ -->
-    <div class="year-panel" id="panel-10">
-      <div class="year-header">
-        <div class="year-badge y10-color">Year 10</div>
-        <div class="year-subtitle">4to año ES · IGCSE International Mathematics (0607)</div>
-      </div>
-      <div class="unit-grid">
-
-        <div class="unit-card" data-year="10">
-          <div class="unit-header"><span class="unit-number un-y10">Diagnostic</span>
-            <div class="unit-name">Sequences, Linear Functions, Systems &amp; Quadratics</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="10">
-          <div class="unit-header"><span class="unit-number un-y10">Unit 1</span>
-            <div class="unit-name">Functions I – Domain &amp; Range, Quadratics, Composite &amp; Inverse, Transformations</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="10">
-          <div class="unit-header"><span class="unit-number un-y10">Unit 2</span>
-            <div class="unit-name">Trigonometry – Non-Right-Angled Triangles &amp; Bearings</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="10">
-          <div class="unit-header"><span class="unit-number un-y10">Unit 3</span>
-            <div class="unit-name">Sets &amp; Probability</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="10">
-          <div class="unit-header"><span class="unit-number un-y10">Unit 4</span>
-            <div class="unit-name">Algebra &amp; Geometry – Logarithms, Algebraic Fractions, Circles, Variation &amp; Vectors</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list">
-            <a class="tool-item" href="year10/unit4/do-nows.html" target="_blank">
-              <span class="tool-icon">📝</span><span class="tool-label">Do Nows – Algebraic Fractions</span><span class="tool-tag tag-pres">Presentation</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="unit-card" data-year="10">
-          <div class="unit-header"><span class="unit-number un-y10">Unit 5</span>
-            <div class="unit-name">To be confirmed</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ═══ YEAR 11 ═══ -->
-    <div class="year-panel" id="panel-11">
-      <div class="year-header">
-        <div class="year-badge y11-color">Year 11</div>
-        <div class="year-subtitle">5to año ES · IB Mathematics: Applications & Interpretation SL</div>
-      </div>
-      <div class="unit-grid">
-
-        <div class="unit-card" data-year="11">
-          <div class="unit-header"><span class="unit-number un-y11">Unit 0</span>
-            <div class="unit-name">Numbers</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list">
-            <a class="tool-item" href="year11/unit0/prior-knowledge-mwb.html" target="_blank">
-              <span class="tool-icon">📋</span><span class="tool-label">Prior Knowledge – Mini Whiteboard Activity</span><span class="tool-tag tag-pres">Presentation</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="unit-card" data-year="11">
-          <div class="unit-header"><span class="unit-number un-y11">Unit 1</span>
-            <div class="unit-name">Geometry & Trigonometry</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="11">
-          <div class="unit-header"><span class="unit-number un-y11">Unit 2</span>
-            <div class="unit-name">Statistics</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list">
-            <a class="tool-item" href="year11/unit2/prior-knowledge-mwb.html" target="_blank">
-              <span class="tool-icon">📋</span><span class="tool-label">Prior Knowledge – Mini Whiteboard Activity</span><span class="tool-tag tag-pres">Presentation</span>
-            </a>
-            <a class="tool-item" href="year11/unit2/do-nows.html" target="_blank">
-              <span class="tool-icon">📝</span><span class="tool-label">Do Nows – Warm-Up Slides</span><span class="tool-tag tag-pres">Presentation</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="unit-card" data-year="11">
-          <div class="unit-header"><span class="unit-number un-y11">Unit 3</span>
-            <div class="unit-name">Geometry & Functions</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="11">
-          <div class="unit-header"><span class="unit-number un-y11">Unit 4</span>
-            <div class="unit-name">Functions</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="11">
-          <div class="unit-header"><span class="unit-number un-y11">Unit 5</span>
-            <div class="unit-name">Probability</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ═══ YEAR 12 ═══ -->
-    <div class="year-panel" id="panel-12">
-      <div class="year-header">
-        <div class="year-badge y12-color">Year 12</div>
-        <div class="year-subtitle">6to año ES · IB Mathematics: Applications & Interpretation SL</div>
-      </div>
-      <div class="unit-grid">
-
-        <div class="unit-card" data-year="12">
-          <div class="unit-header"><span class="unit-number un-y12">Unit 0</span>
-            <div class="unit-name">Functions</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list">
-            <a class="tool-item" href="year12/unit0/prior-knowledge-mwb.html" target="_blank">
-              <span class="tool-icon">📋</span><span class="tool-label">Recap – Mini Whiteboard Activity</span><span class="tool-tag tag-pres">Presentation</span>
-            </a>
-            <a class="tool-item" href="year12/unit0/do-nows.html" target="_blank">
-              <span class="tool-icon">📝</span><span class="tool-label">Do Nows – Warm-Up Slides</span><span class="tool-tag tag-pres">Presentation</span>
-            </a>
-            <a class="tool-item" href="year12/unit0/linear-graphs-whiteboard.html" target="_blank">
-              <span class="tool-icon">📐</span><span class="tool-label">Linear Graphs – MWB Lesson</span><span class="tool-tag tag-inter">Interactive</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="unit-card" data-year="12">
-          <div class="unit-header"><span class="unit-number un-y12">Unit 1</span>
-            <div class="unit-name">Probability Distributions</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="12">
-          <div class="unit-header"><span class="unit-number un-y12">Unit 2</span>
-            <div class="unit-name">Hypothesis Testing</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="12">
-          <div class="unit-header"><span class="unit-number un-y12">Unit 3</span>
-            <div class="unit-name">Calculus</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-        <div class="unit-card" data-year="12">
-          <div class="unit-header"><span class="unit-number un-y12">Unit 4</span>
-            <div class="unit-name">Trigonometric & Modelling Functions</div>
-          </div>
-          <div class="unit-divider"></div>
-          <div class="tools-list"><div class="empty-slot">📂 No tools yet</div></div>
-        </div>
-
-      </div>
-    </div>
-
-  </main>
-
+  <script src="projects.js"></script>
   <script>
-    function showYear(year, tab) {
-      document.querySelectorAll('.year-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      document.querySelectorAll('.year-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('panel-' + year).classList.add('active');
-    }
+    (function () {
+      var projects = window.PROJECTS || [];
+      var games = window.GAMES || [];
+      var base = window.ARCADE_BASE || '/mathsgames/';
+
+      // Small decorative SVG for each card. Colours come from the card accent.
+      var motifs = {
+        arcade: function () {
+          var cells = '';
+          var pattern = [
+            '..xx..xx..',
+            '.x..xx..x.',
+            'x.x.xx.x.x',
+            'xxxxxxxxxx',
+            '.x.xxxx.x.',
+            '..x....x..'
+          ];
+          for (var r = 0; r < pattern.length; r++) {
+            for (var c = 0; c < pattern[r].length; c++) {
+              if (pattern[r][c] === 'x') {
+                var pink = (r + c) % 5 === 0;
+                cells += '<rect x="' + (c * 14) + '" y="' + (r * 14) + '" width="11" height="11" rx="2" fill="' + (pink ? '#ff4d6d' : 'currentColor') + '"/>';
+              }
+            }
+          }
+          return '<svg class="motif" preserveAspectRatio="xMinYMid meet" viewBox="0 0 140 84" aria-hidden="true" style="color:var(--accent)">' + cells + '</svg>';
+        },
+        starters: function () {
+          var boxes = '';
+          var labels = ['3x', 'a²', '½', '∠'];
+          for (var i = 0; i < 4; i++) {
+            var x = (i % 2) * 74;
+            var y = Math.floor(i / 2) * 44;
+            boxes += '<rect x="' + x + '" y="' + y + '" width="68" height="38" rx="8" fill="none" stroke="currentColor" stroke-width="2" opacity="' + (i === 0 ? 1 : 0.55) + '"/>' +
+                     '<text x="' + (x + 34) + '" y="' + (y + 25) + '" text-anchor="middle" font-family="Syne,sans-serif" font-weight="700" font-size="17" fill="currentColor" opacity="' + (i === 0 ? 1 : 0.7) + '">' + labels[i] + '</text>';
+          }
+          return '<svg class="motif" preserveAspectRatio="xMinYMid meet" viewBox="0 0 142 82" aria-hidden="true" style="color:var(--accent)">' + boxes + '</svg>';
+        },
+        classic: function () {
+          var hex = function (cx, cy, r) {
+            var pts = [];
+            for (var i = 0; i < 6; i++) {
+              var a = Math.PI / 3 * i + Math.PI / 6;
+              pts.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1));
+            }
+            return '<polygon points="' + pts.join(' ') + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';
+          };
+          return '<svg class="motif" preserveAspectRatio="xMinYMid meet" viewBox="0 0 140 84" aria-hidden="true" style="color:var(--accent)">' +
+                 hex(34, 42, 26) + hex(82, 42, 26) + hex(108, 20, 20) + '</svg>';
+        },
+        soon: function () {
+          return '';
+        }
+      };
+
+      var grid = document.getElementById('projects');
+      grid.innerHTML = '';
+
+      var labelFor = { live: 'Live', legacy: 'Legacy', soon: 'Soon' };
+
+      projects.forEach(function (p, i) {
+        var a = document.createElement('a');
+        a.className = 'card rise' + (i === 0 ? ' wide' : '');
+        a.href = p.url;
+        a.style.setProperty('--accent', p.accent || '#00c4a0');
+        a.style.animationDelay = (0.08 * (i + 1)) + 's';
+        var motif = (motifs[p.motif] || motifs.soon)();
+        a.innerHTML =
+          '<span class="badge ' + (p.status === 'live' ? 'live' : '') + '">' + (labelFor[p.status] || 'Live') + '</span>' +
+          motif +
+          '<span class="kind"></span>' +
+          '<h3></h3>' +
+          '<p></p>' +
+          '<span class="go"><span class="cta-text"></span><span aria-hidden="true">&rarr;</span></span>';
+        a.querySelector('.kind').textContent = p.kind || '';
+        a.querySelector('h3').textContent = p.title;
+        a.querySelector('p').textContent = p.blurb;
+        a.querySelector('.cta-text').textContent = p.cta || 'Open';
+        grid.appendChild(a);
+      });
+
+      // Placeholder so the grid always shows that more is coming.
+      var more = document.createElement('div');
+      more.className = 'card soon rise';
+      more.style.animationDelay = (0.08 * (projects.length + 1)) + 's';
+      more.innerHTML = '<span class="kind" style="color:var(--muted)">Next up</span><h3>More on the way</h3><p>New games and tools land here as they get built.</p>';
+      grid.appendChild(more);
+
+      // Arcade quick-launch strip.
+      var strip = document.getElementById('games');
+      games.forEach(function (g) {
+        var a = document.createElement('a');
+        a.className = 'game';
+        a.href = base + g.dir + '/';
+        a.innerHTML = '<span class="sym" aria-hidden="true"></span><span><span class="name"></span><br><span class="topic"></span></span>';
+        a.querySelector('.sym').textContent = g.sym;
+        a.querySelector('.name').textContent = g.name;
+        a.querySelector('.topic').textContent = g.topic;
+        strip.appendChild(a);
+      });
+      document.getElementById('arcade-all').href = base;
+    })();
   </script>
 </body>
-
 </html>
