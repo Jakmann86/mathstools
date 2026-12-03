@@ -8,10 +8,13 @@ Plain HTML, no build step.
 
 Everything on the page comes from `projects.js`.
 
-- **New project:** copy a block in `PROJECTS`, change the text and link, save.
+- **New project:** copy a block in `PROJECTS`, change the text and link, save. It appears in the project list.
+- **Give it a building:** add a `scene` block (`x`, `w`, `h` in scene pixels; the scene is 320 x 144 and the street is at y = 124). Free gaps on the street are roughly x 94-108 and 218-236, so a fourth building needs the others nudged.
 - **New arcade game:** add a line to `GAMES`.
 
 Links start with `/` so they work on both `jakmann86.github.io` and `yakhat.com`.
+
+The street scene is drawn in code (`index.html`), not an image, so there is nothing to export or replace.
 
 ## Where things live
 
