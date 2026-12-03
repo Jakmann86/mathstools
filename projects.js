@@ -13,6 +13,16 @@
 
 window.PROJECTS = [
   {
+    id: 'starters',
+    title: 'Maths Starters',
+    desc: 'Four fresh questions for the start of a lesson, sized for the whiteboard. Pick topics, set the difficulty, press space for the answers.',
+    url: '/maths-starters/',
+    thumb: 'img/starters.jpg',
+    status: 'live',
+    label: 'Lesson tool',
+    cta: 'Open the board',
+  },
+  {
     id: 'arcade',
     title: 'Maths Arcade',
     desc: 'Games that hide real maths inside shooting galleries, bakeries, skate parks and flight sims. Built for secondary classes, playable in any browser.',
@@ -22,16 +32,6 @@ window.PROJECTS = [
     label: 'Games',
     cta: 'Open the arcade',
     showGameCount: true,
-  },
-  {
-    id: 'starters',
-    title: 'Maths Starters',
-    desc: 'Four fresh questions for the start of a lesson, sized for the whiteboard. Pick topics, set the difficulty, press space for the answers.',
-    url: '/maths-starters/',
-    thumb: 'img/starters.jpg',
-    status: 'live',
-    label: 'Lesson tool',
-    cta: 'Open the board',
   },
   {
     id: 'starters-old',
