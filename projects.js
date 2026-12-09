@@ -3,8 +3,8 @@
 //
 // PROJECTS  – each one is a big screenshot with text beside it. They
 //             alternate left and right down the page.
-//             `theme: 'night'` puts a project on the black band.
-// BOOKS     – the Yak Hat Publishing books on Amazon.
+// BOOKS     – the Yak Hat Publishing books.
+// WRITING   – link to the Medium page.
 //
 // To add a project: copy a block, change the text, drop a screenshot
 // into /img (1600 x 900 works well) and point `thumb` at it.
@@ -24,7 +24,6 @@ window.PROJECTS = [
   },
   {
     id: 'arcade',
-    theme: 'night',
     title: 'Maths Arcade',
     desc: 'Games that hide real maths inside shooting galleries, bakeries, skate parks and flight sims. Thirteen games, one topic each.',
     url: '/mathsgames/',
@@ -50,9 +49,11 @@ window.PROJECTS = [
   // },
 ];
 
-// Books from Yak Hat Publishing. Add `title`, `note` (one line) and
-// `cover` (e.g. 'img/books/my-book.jpg') when you have them.
+// Books from Yak Hat Publishing, shown as plain titles for now.
+// Add a `url` later and the page can link to them.
 window.BOOKS = [
-  { title: 'Maths Crosswords', note: 'By Malcolm Finney.', url: 'https://www.amazon.com/dp/B0HTS86V6F' },
-  { title: 'The Effective Happy Teacher', note: 'By Malcolm Finney.', url: 'https://www.amazon.com/dp/1739122844' },
+  { title: 'Maths Crosswords', note: 'By Malcolm Finney.' },
+  { title: 'The Effective Happy Teacher', note: 'By Malcolm Finney.' },
 ];
+
+window.WRITING = { label: 'Read the articles on Medium', url: 'https://medium.com/@yakhat86' };

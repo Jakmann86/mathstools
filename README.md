@@ -8,8 +8,8 @@ Plain HTML, no build step.
 
 Everything on the page comes from `projects.js`.
 
-- **New project:** copy a block in `PROJECTS`, change the text and link, and add a screenshot to `img/` (1600 x 900 works well). Projects alternate left and right down the page. `theme: 'night'` puts one on the black band.
-- **Books:** edit `BOOKS`. Add `title`, `note` (one line) and `cover` (for example `img/books/my-book.jpg`) to each entry.
+- **New project:** copy a block in `PROJECTS`, change the text and link, and add a screenshot to `img/` (1600 x 900 works well). All projects use the same layout.
+- **Books and Medium link:** edit `BOOKS` and `WRITING` at the bottom of `projects.js`.
 
 Links start with `/` so they work on both `jakmann86.github.io` and `yakhat.com`.
 

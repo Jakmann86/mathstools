@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yak Hat Education</title>
-  <meta name="description" content="Yak Hat Education makes maths games and lesson tools for the classroom. Everything runs in a web browser.">
-  <meta name="theme-color" content="#f6f4f9">
+  <meta name="description" content="Educational tools and games that run straight from the browser.">
+  <meta name="theme-color" content="#070508">
   <link rel="icon" type="image/png" sizes="48x48" href="img/brand/favicon-48.png">
   <link rel="apple-touch-icon" href="img/brand/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,56 +13,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
   <style>
     :root {
-      --plum: #3d1f4a;
-      --mauve: #8b7794;
-      --paper: #f6f4f9;
-      --ink: #1d1426;
-      --soft: #5b4a69;       /* secondary text on paper */
-      --haze: #e4dcea;       /* rules and offset shadows */
       --night: #070508;
-      --night-text: #f1ecf6;
-      --night-soft: #b3a6c2;
-      --night-shadow: #1c1226;
+      --text: #f1ecf6;
+      --soft: #b3a6c2;
+      --line: #2a1d36;
+      --plate-shadow: #241532;
+      --sun: #f5b301;
       --serif: 'Young Serif', Georgia, 'Times New Roman', serif;
       --sans: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 1.125rem;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
+    body { background: var(--night); color: var(--text); font-family: var(--sans); font-size: 1.125rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
-    :focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
-
+    :focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
     .wrap { max-width: 1160px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
-
     h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.012em; }
 
-    /* ── hero ── */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
-      gap: 80px;
-      align-items: center;
-      padding-top: 56px;
-      padding-bottom: 80px;
-    }
-    .logo { position: relative; width: 100%; aspect-ratio: 1120 / 569; }
+    /* hero: small logo, one line */
+    .hero { display: flex; align-items: center; gap: 36px; padding-top: 44px; padding-bottom: 72px; }
+    .logo { position: relative; flex: none; width: 168px; aspect-ratio: 1120 / 569; }
     .logo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .intro h1 {
-      color: var(--plum);
-      font-size: clamp(1.8rem, 3.4vw, 2.7rem);
-      line-height: 1.18;
-      max-width: 17em;
-    }
-    .intro p { margin-top: 22px; color: var(--soft); max-width: 34em; }
+    .hero h1 { font-size: clamp(1.25rem, 2.3vw, 1.7rem); line-height: 1.3; max-width: 22em; }
 
     @media (prefers-reduced-motion: no-preference) {
       .hat { transform-origin: 50% 70%; animation: hat-on 1.05s cubic-bezier(.3, .7, .3, 1) .4s both; }
@@ -74,115 +45,67 @@
       }
     }
 
-    /* ── project: big screenshot plate + text ── */
-    .project {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-      gap: 72px;
-      align-items: center;
-    }
-    .project.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
-    .project.flip .plate { order: 2; box-shadow: -18px 18px 0 var(--haze); }
-    .project.flip .text { order: 1; }
-    .plate {
-      display: block;
-      border: 1px solid rgba(61, 31, 74, 0.22);
-      box-shadow: 18px 18px 0 var(--haze);
-      background: #fff;
-    }
+    /* projects: all three identical */
+    .slot { padding-bottom: 112px; }
+    .project { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+    .plate { display: block; border: 1px solid rgba(241, 236, 246, 0.16); box-shadow: 18px 18px 0 var(--plate-shadow); background: #000; }
     .plate img { display: block; width: 100%; height: auto; }
-    .project h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.12; color: var(--plum); }
+    .project h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.12; }
     .project p { margin-top: 16px; color: var(--soft); max-width: 30em; }
+    .btn { display: inline-block; margin-top: 28px; padding: 13px 24px 12px; background: var(--sun); color: #1a1000; font-weight: 700; text-decoration: none; border-radius: 4px; transition: background-color .15s; }
+    .btn:hover { background: #ffc933; }
 
-    .btn {
-      display: inline-block;
-      margin-top: 28px;
-      padding: 13px 24px 12px;
-      background: var(--plum);
-      color: var(--paper);
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 4px;
-      transition: background-color .15s;
-    }
-    .btn:hover { background: #55306a; }
+    /* publishing */
+    .pub { border-top: 1px solid var(--line); padding-top: 56px; padding-bottom: 88px; }
+    .pub h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; }
+    .pub .lede { margin-top: 10px; color: var(--soft); max-width: 34em; }
+    .shelf { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 32px; }
+    .book { padding: 20px 0; border-top: 1px solid var(--line); }
+    .book h3 { font-size: 1.3rem; line-height: 1.25; }
+    .book p { margin-top: 4px; color: var(--soft); font-size: 1rem; }
+    .pub .more { display: inline-block; margin-top: 28px; font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--sun); }
 
-    .slot { padding-bottom: 120px; }
-    .slot.last { padding-bottom: 96px; }
-
-    /* ── the arcade sits on a black band ── */
-    .night { background: var(--night); color: var(--night-text); padding: 96px 0 112px; margin-bottom: 120px; }
-    .night :focus-visible { outline-color: var(--night-text); }
-    .night .plate { border-color: rgba(241, 236, 246, 0.16); box-shadow: 18px 18px 0 var(--night-shadow); background: #000; }
-    .night .project.flip .plate { box-shadow: -18px 18px 0 var(--night-shadow); }
-    .night h2 { color: var(--night-text); }
-    .night p { color: var(--night-soft); }
-    .night .btn { background: var(--night-text); color: var(--plum); }
-    .night .btn:hover { background: #fff; }
-    .stamp { display: block; width: 150px; height: auto; margin-bottom: 36px; mix-blend-mode: screen; }
-
-    /* ── books ── */
-    .books { border-top: 1px solid var(--haze); padding-top: 56px; padding-bottom: 96px; }
-    .books h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; color: var(--plum); }
-    .books .lede { margin-top: 10px; color: var(--soft); max-width: 34em; }
-    .shelf { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
-    .book { display: flex; gap: 22px; align-items: flex-start; padding: 22px 0; border-top: 1px solid var(--haze); }
-    .book img { width: 112px; height: auto; display: block; flex: none; box-shadow: 6px 6px 0 var(--haze); }
-    .book h3 { font-size: 1.3rem; line-height: 1.25; color: var(--plum); }
-    .book p { margin-top: 6px; color: var(--soft); font-size: 1rem; }
-    .book a { display: inline-block; margin-top: 10px; color: var(--plum); font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-    .book a:hover { text-decoration-color: var(--mauve); }
-
-    /* ── footer ── */
-    footer { border-top: 1px solid var(--haze); }
-    .foot {
-      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-      padding-top: 28px; padding-bottom: 40px; color: var(--soft); font-size: 1rem;
-    }
-    .foot img { height: 46px; width: auto; display: block; }
+    footer { border-top: 1px solid var(--line); }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 40px; color: var(--soft); font-size: 1rem; }
+    .foot .logo { width: 96px; }
     .foot a { text-underline-offset: 4px; }
 
-    /* ── smaller screens ── */
     @media (max-width: 980px) {
-      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; padding-bottom: 64px; }
-      .logo { max-width: 300px; }
-      .project, .project.flip { grid-template-columns: 1fr; gap: 44px; }
-      .project.flip .plate, .plate { order: 0; box-shadow: 12px 12px 0 var(--haze); margin-right: 12px; }
-      .project.flip .text { order: 0; }
-      .night .plate, .night .project.flip .plate { box-shadow: 12px 12px 0 var(--night-shadow); }
-      .slot { padding-bottom: 88px; }
-      .night { padding: 72px 0 88px; margin-bottom: 88px; }
-      .stamp { margin-bottom: 40px; }
-      .shelf { grid-template-columns: 1fr; gap: 0; }
+      .hero { padding-top: 32px; padding-bottom: 56px; gap: 24px; }
+      .logo { width: 132px; }
+      .project { grid-template-columns: 1fr; gap: 40px; }
+      .plate { box-shadow: 12px 12px 0 var(--plate-shadow); margin-right: 12px; }
+      .slot { padding-bottom: 80px; }
+      .shelf { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .wrap { padding-left: 20px; padding-right: 20px; }
-      .book img { width: 88px; }
+      .hero { flex-direction: column; align-items: flex-start; }
+      .logo { width: 150px; }
+      .foot .logo { width: 96px; }
     }
   </style>
 </head>
 <body>
   <header class="wrap hero">
     <div class="logo" role="img" aria-label="Yak Hat logo: a yak skull with long horns, wearing a hat">
-      <img class="skull" src="img/brand/yakhat-skull.png" width="1120" height="569" alt="">
-      <img class="hat" src="img/brand/yakhat-hat.png" width="1120" height="569" alt="">
+      <img class="skull" src="img/brand/yakhat-skull-light.png" width="1120" height="569" alt="">
+      <img class="hat" src="img/brand/yakhat-hat-amber.png" width="1120" height="569" alt="">
     </div>
-    <div class="intro">
-      <h1>Yak Hat Education makes maths games and lesson tools for the classroom.</h1>
-      <p>Everything runs in a web browser, on the classroom board or on a student's laptop.</p>
-    </div>
+    <h1>Educational tools and games that run straight from the browser.</h1>
   </header>
 
   <main id="main">
-    <noscript>
-      <p class="wrap"><a href="/maths-starters/">Maths Starters</a>, <a href="/mathsgames/">Maths Arcade</a>, <a href="/maths_starters/">Old Maths Starters</a>, and books from <a href="https://www.amazon.com/dp/B0HTS86V6F">Yak Hat Publishing</a>.</p>
-    </noscript>
+    <noscript><p class="wrap"><a href="/maths-starters/">Maths Starters</a>, <a href="/mathsgames/">Maths Arcade</a>, <a href="/maths_starters/">Old Maths Starters</a>.</p></noscript>
   </main>
 
   <footer>
     <div class="wrap foot">
-      <img src="img/brand/yakhat-black.png" width="640" height="325" alt="Yak Hat">
-      <span>Yak Hat Education &middot; <a href="https://github.com/Jakmann86" rel="noopener">github.com/Jakmann86</a></span>
+      <div class="logo" role="img" aria-label="Yak Hat">
+        <img src="img/brand/yakhat-skull-light.png" width="1120" height="569" alt="">
+        <img src="img/brand/yakhat-hat-amber.png" width="1120" height="569" alt="">
+      </div>
+      <span>Yak Hat Education &middot; <a href="https://github.com/Jakmann86" rel="noopener">GitHub</a></span>
     </div>
   </footer>
 
@@ -208,7 +131,7 @@
 
     /* ───── projects ───── */
     P.forEach(function (p, i) {
-      var box = el('section', 'project' + (i % 2 ? ' flip' : ''));
+      var box = el('section', 'project');
       box.setAttribute('aria-labelledby', p.id + '-h');
       var plate = el('a', 'plate'); plate.href = p.url; plate.tabIndex = -1; plate.setAttribute('aria-hidden', 'true');
       plate.appendChild(img(p.thumb, '', 1600, 900, i > 1));
@@ -218,40 +141,29 @@
       var b = el('a', 'btn', p.cta || 'Open ' + p.title); b.href = p.url;
       t.appendChild(b);
       box.appendChild(plate); box.appendChild(t);
-
-      var holder;
-      if (p.theme === 'night') {
-        holder = el('div', 'night');
-        var inner = el('div', 'wrap');
-        var stamp = img('img/brand/yakhat-dark.jpg', 'Yak Hat', 640, 335, true); stamp.className = 'stamp';
-        inner.appendChild(stamp); inner.appendChild(box);
-        holder.appendChild(inner);
-      } else {
-        holder = el('div', 'wrap slot' + (i === P.length - 1 ? ' last' : ''));
-        holder.appendChild(box);
-      }
+      var holder = el('div', 'wrap slot');
+      holder.appendChild(box);
       main.appendChild(holder);
     });
 
-    /* ───── books ───── */
-    if (B.length) {
-      var s = el('section', 'wrap books');
-      s.setAttribute('aria-labelledby', 'books-h');
-      var h2 = el('h2', null, 'Books from Yak Hat Publishing'); h2.id = 'books-h';
+    /* ───── publishing ───── */
+    if (B.length || window.WRITING) {
+      var s = el('section', 'wrap pub');
+      s.setAttribute('aria-labelledby', 'pub-h');
+      var h2 = el('h2', null, 'Yak Hat Publishing'); h2.id = 'pub-h';
       s.appendChild(h2);
-      s.appendChild(el('p', 'lede', 'Published by Yak Hat Publishing and sold on Amazon.'));
       var ul = el('ul', 'shelf');
       B.forEach(function (bk) {
         var li = el('li', 'book');
-        if (bk.cover) li.appendChild(img(bk.cover, (bk.title || 'Book') + ' cover', 336, 504, true));
-        var d = el('div');
-        if (bk.title) d.appendChild(el('h3', null, bk.title));
-        if (bk.note) d.appendChild(el('p', null, bk.note));
-        var a = el('a', null, 'View on Amazon'); a.href = bk.url; a.rel = 'noopener';
-        d.appendChild(a);
-        li.appendChild(d); ul.appendChild(li);
+        li.appendChild(el('h3', null, bk.title));
+        if (bk.note) li.appendChild(el('p', null, bk.note));
+        ul.appendChild(li);
       });
       s.appendChild(ul);
+      if (window.WRITING) {
+        var a = el('a', 'more', window.WRITING.label); a.href = window.WRITING.url; a.rel = 'noopener';
+        s.appendChild(a);
+      }
       main.appendChild(s);
     }
   })();
