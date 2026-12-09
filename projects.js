@@ -53,8 +53,7 @@ window.PROJECTS = [
 // `cover` is optional (e.g. 'img/books/name.jpg'). Add a `url` to make a title a link.
 window.BOOKS = [
   { title: 'Maths Crosswords', note: '40 word and number puzzles for ages 11 to 14, with full answers. By Malcolm Finney.', cover: 'img/books/maths-crosswords.jpg' },
-  // Waiting for the cover image:
-  // { title: 'The Effective Happy Teacher', note: 'By Malcolm Finney.', cover: 'img/books/effective-happy-teacher.jpg' },
+  { title: 'The Effective Happy Teacher', note: 'A step-by-step guide to a positive classroom, a manageable workload and lessons that stick. By Malcolm Finney.', cover: 'img/books/effective-happy-teacher.jpg' },
 ];
 
 window.WRITING = { label: 'Medium', url: 'https://medium.com/@yakhat86' };
