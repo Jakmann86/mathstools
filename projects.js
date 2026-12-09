@@ -53,6 +53,6 @@ window.PROJECTS = [
 // Books from Yak Hat Publishing. Add `title`, `note` (one line) and
 // `cover` (e.g. 'img/books/my-book.jpg') when you have them.
 window.BOOKS = [
-  { url: 'https://www.amazon.com/dp/B0HTS86V6F' },
-  { url: 'https://www.amazon.com/dp/1739122844' },
+  { title: 'Maths Crosswords', note: 'By Malcolm Finney.', url: 'https://www.amazon.com/dp/B0HTS86V6F' },
+  { title: 'The Effective Happy Teacher', note: 'By Malcolm Finney.', url: 'https://www.amazon.com/dp/1739122844' },
 ];
