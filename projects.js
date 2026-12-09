@@ -18,7 +18,7 @@ window.PROJECTS = [
     id: 'starters',
     title: 'Hexagon Maths',
     desc: 'Fresh, generated questions for the whiteboard, from starters to exit tickets and independent practice. Pick the topics, set the difficulty, reveal the answers, or print a sheet.',
-    url: '/maths-starters/',
+    url: 'https://jakmann86.github.io/maths-starters/',
     thumb: 'img/starters.jpg',
     cta: 'Open Hexagon Maths',
   },
