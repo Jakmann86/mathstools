@@ -16,11 +16,11 @@
 window.PROJECTS = [
   {
     id: 'starters',
-    title: 'Maths Starters',
-    desc: 'Four fresh questions for the start of a lesson, sized for the whiteboard. Pick the topics, set the difficulty, then press space to show the answers.',
+    title: 'Hexagon Maths',
+    desc: 'Fresh, generated questions for the whiteboard, from starters to exit tickets and independent practice. Pick the topics, set the difficulty, reveal the answers, or print a sheet.',
     url: '/maths-starters/',
     thumb: 'img/starters.jpg',
-    cta: 'Open Maths Starters',
+    cta: 'Open Hexagon Maths',
   },
   {
     id: 'arcade',
