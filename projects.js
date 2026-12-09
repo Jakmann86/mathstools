@@ -1,11 +1,15 @@
 // ─────────────────────────────────────────────────────────────
 // Everything on the portfolio comes from this file.
 //
-// PROJECTS  – the big cards at the top. The first one is shown wide.
-// GAMES     – one small card per arcade game.
+// PROJECTS  – one entry per project. `layout` decides where it goes:
+//     'feature'  big screenshot with text beside it (top of the page)
+//     'arcade'   the night band with all the arcade games
+//     'archive'  small quiet row at the bottom (older versions)
+//   Anything else is shown as a small row, same as 'archive'.
+// GAMES     – the arcade games shown in the night band.
 //
 // To add a project: copy a block, change the text, drop a screenshot
-// into /img (800 x 450 works well) and point `thumb` at it.
+// into /img (1600 x 900 works well) and point `thumb` at it.
 //
 // Links starting with "/" are relative to the site root, so they work
 // at jakmann86.github.io and at yakhat.com without changes.
@@ -14,45 +18,39 @@
 window.PROJECTS = [
   {
     id: 'starters',
+    layout: 'feature',
     title: 'Maths Starters',
-    desc: 'Four fresh questions for the start of a lesson, sized for the whiteboard. Pick topics, set the difficulty, press space for the answers.',
+    desc: 'Four fresh questions for the start of a lesson, sized for the whiteboard. Pick the topics, set the difficulty, then press space to show the answers.',
     url: '/maths-starters/',
     thumb: 'img/starters.jpg',
-    status: 'live',
-    label: 'Lesson tool',
-    cta: 'Open the board',
+    cta: 'Open Maths Starters',
   },
   {
     id: 'arcade',
+    layout: 'arcade',
     title: 'Maths Arcade',
-    desc: 'Games that hide real maths inside shooting galleries, bakeries, skate parks and flight sims. Built for secondary classes, playable in any browser.',
+    desc: 'Games that hide real maths inside shooting galleries, bakeries, skate parks and flight sims. Each one covers a single topic.',
     url: '/mathsgames/',
-    thumb: 'img/arcade.jpg',
-    status: 'live',
-    label: 'Games',
     cta: 'Open the arcade',
-    showGameCount: true,
   },
   {
     id: 'starters-old',
+    layout: 'archive',
     title: 'Old Maths Starters',
-    desc: 'The first version of the starters site, with a scheme-of-work view. Still online, replaced by the new board.',
+    desc: 'The first version of the starters site, with a scheme-of-work view. It still works and has been replaced by the new board.',
     url: '/maths_starters/',
     thumb: 'img/starters-old.jpg',
-    status: 'legacy',
-    label: 'Lesson tool',
-    cta: 'Open old version',
+    cta: 'Open the old version',
   },
   // ── Add new projects below this line ──
   // {
   //   id: 'my-project',
+  //   layout: 'feature',
   //   title: 'Project name',
   //   desc: 'One or two sentences.',
   //   url: '/some-repo/',
   //   thumb: 'img/my-project.jpg',
-  //   status: 'live',          // 'live' | 'legacy'
-  //   label: 'Board game',
-  //   cta: 'Open it',
+  //   cta: 'Open Project name',
   // },
 ];
 

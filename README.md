@@ -8,12 +8,14 @@ Plain HTML, no build step.
 
 Everything on the page comes from `projects.js`.
 
-- **New project:** copy a block in `PROJECTS`, change the text and link, and add a screenshot to `img/` (800 x 450 works well). The first project is shown wide.
+- **New project:** copy a block in `PROJECTS`, change the text and link, and add a screenshot to `img/` (1600 x 900 works well). `layout` picks where it goes: `feature` (big screenshot beside text), `arcade` (the night band) or `archive` (small quiet row at the bottom).
 - **New arcade game:** add a line to `GAMES` and a screenshot called `img/game-<folder-name>.jpg`.
 
 Links start with `/` so they work on both `jakmann86.github.io` and `yakhat.com`.
 
-The skyline banner is drawn in code (`index.html`), so there is no image to replace.
+## Brand files
+
+`img/brand/` holds the Yak Hat logos. The plum logo is split into `yakhat-skull.png` and `yakhat-hat.png` (same canvas, stacked) so the hat can drop onto the skull when the page loads. `yakhat-black.png` is in the footer and `yakhat-dark.jpg` (grey on black) signs off the arcade grid. The skyline above the arcade is drawn in code.
 
 ## Where things live
 
