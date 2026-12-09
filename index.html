@@ -5,27 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yak Hat Education</title>
   <meta name="description" content="Maths tools, games and books for the classroom. Everything runs straight from the browser.">
-  <meta name="theme-color" content="#070508">
+  <meta name="theme-color" content="#f8f7fb">
   <link rel="icon" type="image/png" sizes="48x48" href="img/brand/favicon-48.png">
   <link rel="apple-touch-icon" href="img/brand/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
+      --plum: #3d1f4a;
+      --bg: #f8f7fb;
+      --text: #1d1426;
+      --soft: #5b4a69;
+      --line: #e4dcea;
+      --plate-shadow: #e4dcea;
       --night: #070508;
-      --text: #f1ecf6;
-      --soft: #b3a6c2;
-      --line: #2a1d36;
-      --plate-shadow: #241532;
+      --night-text: #f1ecf6;
+      --night-soft: #b3a6c2;
+      --night-shadow: #1c1226;
       --sun: #f5b301;
-      --sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
-      --head: 'Archivo', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --head: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--night); color: var(--text); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
-    :focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
+    :focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
+    .night :focus-visible { outline-color: var(--night-text); }
     .wrap { max-width: 1160px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
     h1, h2, h3 { font-family: var(--head); font-weight: 600; letter-spacing: -0.02em; }
 
@@ -33,7 +39,7 @@
     .hero { display: flex; align-items: center; gap: 36px; padding-top: 44px; padding-bottom: 72px; }
     .logo { position: relative; flex: none; width: 168px; aspect-ratio: 1120 / 569; }
     .logo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .hero h1 { font-size: clamp(1.25rem, 2.3vw, 1.75rem); line-height: 1.3; font-weight: 500; max-width: 24em; text-wrap: balance; }
+    .hero h1 { color: var(--plum); font-size: clamp(1.25rem, 2.3vw, 1.75rem); line-height: 1.3; font-weight: 500; max-width: 24em; text-wrap: balance; }
 
     @media (prefers-reduced-motion: no-preference) {
       .hat { transform-origin: 50% 70%; animation: hat-on 1.05s cubic-bezier(.3, .7, .3, 1) .4s both; }
@@ -48,24 +54,32 @@
     /* projects: all three identical */
     .slot { padding-bottom: 112px; }
     .project { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 72px; align-items: center; }
-    .plate { display: block; border: 1px solid rgba(241, 236, 246, 0.16); box-shadow: 18px 18px 0 var(--plate-shadow); background: #000; }
+    .plate { display: block; border: 1px solid rgba(61, 31, 74, 0.22); box-shadow: 18px 18px 0 var(--plate-shadow); background: #fff; }
     .plate img { display: block; width: 100%; height: auto; }
-    .project h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.12; }
+    .project h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.12; color: var(--plum); }
     .project p { margin-top: 16px; color: var(--soft); max-width: 30em; }
-    .btn { display: inline-block; margin-top: 28px; padding: 13px 24px 12px; background: var(--sun); color: #1a1000; font-weight: 700; text-decoration: none; border-radius: 4px; transition: background-color .15s; }
-    .btn:hover { background: #ffc933; }
+    .btn { display: inline-block; margin-top: 28px; padding: 13px 24px 12px; background: var(--plum); color: #fff; font-weight: 700; text-decoration: none; border-radius: 4px; transition: background-color .15s; }
+    .btn:hover { background: #55306a; }
+    .slot.night-slot { padding-bottom: 0; }
+    .night { background: var(--night); color: var(--night-text); padding: 96px 0 104px; margin: 0 0 112px; }
+    .night .plate { border-color: rgba(241, 236, 246, 0.16); box-shadow: 18px 18px 0 var(--night-shadow); background: #000; }
+    .night h2 { color: var(--night-text); }
+    .night p { color: var(--night-soft); }
+    .night .btn { background: var(--sun); color: #1a1000; }
+    .night .btn:hover { background: #ffc933; }
 
     /* publishing */
     .pub { border-top: 1px solid var(--line); padding-top: 56px; padding-bottom: 88px; }
-    .pub h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; }
+    .pub h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; color: var(--plum); }
     .pub .lede { margin-top: 10px; color: var(--soft); max-width: 34em; }
     .shelf { list-style: none; display: flex; flex-wrap: wrap; gap: 48px 56px; margin-top: 36px; align-items: flex-start; }
     .book { width: 280px; }
-    .book img { display: block; width: 100%; height: auto; box-shadow: 10px 10px 0 var(--plate-shadow); margin-bottom: 26px; }
+    .book img { display: block; width: 100%; height: auto; box-shadow: 10px 10px 0 var(--line); border: 1px solid rgba(61,31,74,.12); margin-bottom: 26px; }
     .book.plain { padding-top: 20px; border-top: 1px solid var(--line); }
     .book h3 { font-size: 1.3rem; line-height: 1.25; }
     .book .cover { display: block; }
-    .book .amazon { display: inline-block; margin-top: 12px; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--sun); }
+    .book .amazon { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--plum); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+    .book h3 { color: var(--plum); }
     .book p { margin-top: 4px; color: var(--soft); font-size: 1rem; }
 
     footer { border-top: 1px solid var(--line); }
@@ -78,6 +92,8 @@
       .logo { width: 132px; }
       .project { grid-template-columns: 1fr; gap: 40px; }
       .plate { box-shadow: 12px 12px 0 var(--plate-shadow); margin-right: 12px; }
+      .night { padding: 72px 0 80px; margin-bottom: 80px; }
+      .night .plate { box-shadow: 12px 12px 0 var(--night-shadow); }
       .slot { padding-bottom: 80px; }
     }
     @media (max-width: 640px) {
@@ -93,8 +109,8 @@
 <body>
   <header class="wrap hero">
     <div class="logo" role="img" aria-label="Yak Hat logo: a yak skull with long horns, wearing a hat">
-      <img class="skull" src="img/brand/yakhat-skull-light.png" width="1120" height="569" alt="">
-      <img class="hat" src="img/brand/yakhat-hat-amber.png" width="1120" height="569" alt="">
+      <img class="skull" src="img/brand/yakhat-skull.png" width="1120" height="569" alt="">
+      <img class="hat" src="img/brand/yakhat-hat.png" width="1120" height="569" alt="">
     </div>
     <h1>Maths tools, games and books for the classroom.</h1>
   </header>
@@ -106,8 +122,8 @@
   <footer>
     <div class="wrap foot">
       <div class="logo" role="img" aria-label="Yak Hat">
-        <img src="img/brand/yakhat-skull-light.png" width="1120" height="569" alt="">
-        <img src="img/brand/yakhat-hat-amber.png" width="1120" height="569" alt="">
+        <img src="img/brand/yakhat-skull.png" width="1120" height="569" alt="">
+        <img src="img/brand/yakhat-hat.png" width="1120" height="569" alt="">
       </div>
       <span>Yak Hat Education &middot; <a href="https://github.com/Jakmann86" rel="noopener">GitHub</a> &middot; <a id="medium" href="https://medium.com/@yakhat86" rel="noopener" data-goatcounter-click="open-medium">Medium</a></span>
     </div>
@@ -146,8 +162,14 @@
       b.setAttribute('data-goatcounter-click', 'open-' + p.id);
       t.appendChild(b);
       box.appendChild(plate); box.appendChild(t);
-      var holder = el('div', 'wrap slot');
-      holder.appendChild(box);
+      var holder;
+      if (p.theme === 'night') {
+        holder = el('div', 'night');
+        var inner = el('div', 'wrap'); inner.appendChild(box); holder.appendChild(inner);
+      } else {
+        holder = el('div', 'wrap slot');
+        holder.appendChild(box);
+      }
       main.appendChild(holder);
     });
 
