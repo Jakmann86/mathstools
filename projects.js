@@ -25,7 +25,7 @@ window.PROJECTS = [
   {
     id: 'arcade',
     title: 'Maths Arcade',
-    desc: 'Games that hide real maths inside shooting galleries, bakeries, skate parks and flight sims. Thirteen games, one topic each.',
+    desc: 'Games that hide real maths inside shooting galleries, bakeries, skate parks and flight sims. Each game covers one topic.',
     url: '/mathsgames/',
     thumb: 'img/arcade.jpg',
     cta: 'Open the arcade',
