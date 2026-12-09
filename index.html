@@ -64,7 +64,8 @@
     .book img { display: block; width: 100%; height: auto; box-shadow: 10px 10px 0 var(--plate-shadow); margin-bottom: 26px; }
     .book.plain { padding-top: 20px; border-top: 1px solid var(--line); }
     .book h3 { font-size: 1.3rem; line-height: 1.25; }
-    .book .rule { height: 0; }
+    .book .cover { display: block; }
+    .book .amazon { display: inline-block; margin-top: 12px; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--sun); }
     .book p { margin-top: 4px; color: var(--soft); font-size: 1rem; }
 
     footer { border-top: 1px solid var(--line); }
@@ -159,9 +160,19 @@
       var ul = el('ul', 'shelf');
       B.forEach(function (bk) {
         var li = el('li', 'book' + (bk.cover ? '' : ' plain'));
-        if (bk.cover) li.appendChild(img(bk.cover, bk.title + ' cover', 640, 828, true));
+        function link(a) {
+          a.href = bk.url; a.rel = 'noopener';
+          if (bk.id) a.setAttribute('data-goatcounter-click', 'book-' + bk.id);
+          return a;
+        }
+        if (bk.cover) {
+          var cover = img(bk.cover, bk.title + ' cover', 640, 1025, true);
+          if (bk.url) { var ca = link(el('a', 'cover')); ca.setAttribute('aria-label', bk.title + ' on Amazon'); ca.appendChild(cover); li.appendChild(ca); }
+          else li.appendChild(cover);
+        }
         li.appendChild(el('h3', null, bk.title));
         if (bk.note) li.appendChild(el('p', null, bk.note));
+        if (bk.url) { var a = link(el('a', 'amazon', 'View on Amazon')); li.appendChild(a); }
         ul.appendChild(li);
       });
       s.appendChild(ul);
