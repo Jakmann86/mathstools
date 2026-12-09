@@ -8,14 +8,14 @@ Plain HTML, no build step.
 
 Everything on the page comes from `projects.js`.
 
-- **New project:** copy a block in `PROJECTS`, change the text and link, and add a screenshot to `img/` (1600 x 900 works well). `layout` picks where it goes: `feature` (big screenshot beside text), `arcade` (the night band) or `archive` (small quiet row at the bottom).
-- **New arcade game:** add a line to `GAMES` and a screenshot called `img/game-<folder-name>.jpg`.
+- **New project:** copy a block in `PROJECTS`, change the text and link, and add a screenshot to `img/` (1600 x 900 works well). Projects alternate left and right down the page. `theme: 'night'` puts one on the black band.
+- **Books:** edit `BOOKS`. Add `title`, `note` (one line) and `cover` (for example `img/books/my-book.jpg`) to each entry.
 
 Links start with `/` so they work on both `jakmann86.github.io` and `yakhat.com`.
 
 ## Brand files
 
-`img/brand/` holds the Yak Hat logos. The plum logo is split into `yakhat-skull.png` and `yakhat-hat.png` (same canvas, stacked) so the hat can drop onto the skull when the page loads. `yakhat-black.png` is in the footer and `yakhat-dark.jpg` (grey on black) signs off the arcade grid. The skyline above the arcade is drawn in code.
+`img/brand/` holds the Yak Hat logos. The plum logo is split into `yakhat-skull.png` and `yakhat-hat.png` (same canvas, stacked) so the hat can drop onto the skull when the page loads. `yakhat-black.png` is in the footer and `yakhat-dark.jpg` (grey on black) signs off the arcade grid.
 
 ## Where things live
 

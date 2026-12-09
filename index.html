@@ -22,6 +22,7 @@
       --night: #070508;
       --night-text: #f1ecf6;
       --night-soft: #b3a6c2;
+      --night-shadow: #1c1226;
       --serif: 'Young Serif', Georgia, 'Times New Roman', serif;
       --sans: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
@@ -47,19 +48,19 @@
     /* ── hero ── */
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      gap: 56px;
+      grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+      gap: 80px;
       align-items: center;
-      padding-top: 64px;
-      padding-bottom: 88px;
+      padding-top: 56px;
+      padding-bottom: 80px;
     }
     .logo { position: relative; width: 100%; aspect-ratio: 1120 / 569; }
     .logo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .intro h1 {
       color: var(--plum);
-      font-size: clamp(1.7rem, 3vw, 2.4rem);
-      line-height: 1.2;
-      max-width: 16em;
+      font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+      line-height: 1.18;
+      max-width: 17em;
     }
     .intro p { margin-top: 22px; color: var(--soft); max-width: 34em; }
 
@@ -73,14 +74,16 @@
       }
     }
 
-    /* ── feature: big screenshot plate + text ── */
-    .feature {
+    /* ── project: big screenshot plate + text ── */
+    .project {
       display: grid;
       grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
       gap: 72px;
       align-items: center;
-      padding-bottom: 112px;
     }
+    .project.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+    .project.flip .plate { order: 2; box-shadow: -18px 18px 0 var(--haze); }
+    .project.flip .text { order: 1; }
     .plate {
       display: block;
       border: 1px solid rgba(61, 31, 74, 0.22);
@@ -88,8 +91,8 @@
       background: #fff;
     }
     .plate img { display: block; width: 100%; height: auto; }
-    .feature h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.12; color: var(--plum); }
-    .feature p { margin-top: 16px; color: var(--soft); max-width: 30em; }
+    .project h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.12; color: var(--plum); }
+    .project p { margin-top: 16px; color: var(--soft); max-width: 30em; }
 
     .btn {
       display: inline-block;
@@ -104,65 +107,34 @@
     }
     .btn:hover { background: #55306a; }
 
-    /* ── night band: arcade ── */
-    .night { background: var(--night); color: var(--night-text); padding-bottom: 96px; }
+    .slot { padding-bottom: 120px; }
+    .slot.last { padding-bottom: 96px; }
+
+    /* ── the arcade sits on a black band ── */
+    .night { background: var(--night); color: var(--night-text); padding: 96px 0 112px; margin-bottom: 120px; }
     .night :focus-visible { outline-color: var(--night-text); }
-    .sky { position: relative; height: clamp(130px, 17vw, 210px); overflow: hidden; }
-    .sky canvas {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center bottom;
-      image-rendering: pixelated; image-rendering: crisp-edges;
-    }
-    .sky::after {
-      content: ''; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(7,5,8,0) 55%, var(--night) 100%);
-    }
-    .night-head { padding-top: 28px; padding-bottom: 52px; }
-    .night-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.12; }
-    .night-head p { margin-top: 14px; color: var(--night-soft); max-width: 36em; }
+    .night .plate { border-color: rgba(241, 236, 246, 0.16); box-shadow: 18px 18px 0 var(--night-shadow); background: #000; }
+    .night .project.flip .plate { box-shadow: -18px 18px 0 var(--night-shadow); }
+    .night h2 { color: var(--night-text); }
+    .night p { color: var(--night-soft); }
     .night .btn { background: var(--night-text); color: var(--plum); }
     .night .btn:hover { background: #fff; }
+    .stamp { display: block; width: 150px; height: auto; margin-bottom: 36px; mix-blend-mode: screen; }
 
-    .sheet {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 36px 22px;
-    }
-    .shot { display: block; text-decoration: none; }
-    .shot img {
-      display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
-      outline: 1px solid rgba(241, 236, 246, 0.14); outline-offset: -1px;
-      transition: filter .2s, outline-color .2s;
-    }
-    .shot:hover img { filter: brightness(1.12); outline-color: var(--mauve); }
-    .shot b { display: block; margin-top: 10px; font-weight: 700; line-height: 1.25; }
-    .shot span { display: block; color: var(--night-soft); font-size: 0.95rem; }
-    .signoff {
-      grid-column: span 3;
-      display: flex; align-items: center; justify-content: center;
-      padding: 12px 0;
-    }
-    .signoff img { width: min(320px, 70%); height: auto; display: block; mix-blend-mode: screen; }
-
-    /* ── older versions ── */
-    .older { padding-top: 88px; }
-    .older .row {
-      display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
-      gap: 36px;
-      align-items: center;
-      padding: 28px 0;
-      border-top: 1px solid var(--haze);
-    }
-    .older .row img { display: block; width: 100%; height: auto; filter: grayscale(.7); border: 1px solid var(--haze); }
-    .older h3 { font-size: 1.45rem; line-height: 1.2; color: var(--plum); }
-    .older p { margin-top: 6px; color: var(--soft); max-width: 36em; }
-    .older a.link { display: inline-block; margin-top: 10px; color: var(--plum); font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-    .older a.link:hover { text-decoration-color: var(--mauve); }
+    /* ── books ── */
+    .books { border-top: 1px solid var(--haze); padding-top: 56px; padding-bottom: 96px; }
+    .books h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; color: var(--plum); }
+    .books .lede { margin-top: 10px; color: var(--soft); max-width: 34em; }
+    .shelf { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
+    .book { display: flex; gap: 22px; align-items: flex-start; padding: 22px 0; border-top: 1px solid var(--haze); }
+    .book img { width: 112px; height: auto; display: block; flex: none; box-shadow: 6px 6px 0 var(--haze); }
+    .book h3 { font-size: 1.3rem; line-height: 1.25; color: var(--plum); }
+    .book p { margin-top: 6px; color: var(--soft); font-size: 1rem; }
+    .book a { display: inline-block; margin-top: 10px; color: var(--plum); font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+    .book a:hover { text-decoration-color: var(--mauve); }
 
     /* ── footer ── */
-    footer { margin-top: 56px; border-top: 1px solid var(--haze); }
+    footer { border-top: 1px solid var(--haze); }
     .foot {
       display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
       padding-top: 28px; padding-bottom: 40px; color: var(--soft); font-size: 1rem;
@@ -172,20 +144,20 @@
 
     /* ── smaller screens ── */
     @media (max-width: 980px) {
-      .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 40px; padding-bottom: 64px; }
-      .logo { max-width: 540px; }
-      .feature { grid-template-columns: 1fr; gap: 44px; padding-bottom: 80px; }
-      .plate { box-shadow: 12px 12px 0 var(--haze); margin-right: 12px; }
-      .sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .signoff { grid-column: span 2; }
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; padding-bottom: 64px; }
+      .logo { max-width: 300px; }
+      .project, .project.flip { grid-template-columns: 1fr; gap: 44px; }
+      .project.flip .plate, .plate { order: 0; box-shadow: 12px 12px 0 var(--haze); margin-right: 12px; }
+      .project.flip .text { order: 0; }
+      .night .plate, .night .project.flip .plate { box-shadow: 12px 12px 0 var(--night-shadow); }
+      .slot { padding-bottom: 88px; }
+      .night { padding: 72px 0 88px; margin-bottom: 88px; }
+      .stamp { margin-bottom: 40px; }
+      .shelf { grid-template-columns: 1fr; gap: 0; }
     }
     @media (max-width: 640px) {
       .wrap { padding-left: 20px; padding-right: 20px; }
-      .sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
-      .signoff { grid-column: 1 / -1; padding: 24px 0 0; }
-      .shot span { font-size: 0.88rem; }
-      .older .row { grid-template-columns: 1fr; gap: 16px; }
-      .older .row img { max-width: 280px; }
+      .book img { width: 88px; }
     }
   </style>
 </head>
@@ -201,26 +173,10 @@
     </div>
   </header>
 
-  <main>
-    <div id="features">
-      <noscript>
-        <p class="wrap"><a href="/maths-starters/">Maths Starters</a>, <a href="/mathsgames/">Maths Arcade</a> and <a href="/maths_starters/">Old Maths Starters</a>.</p>
-      </noscript>
-    </div>
-
-    <section class="night" id="arcade" aria-labelledby="arcade-h" hidden>
-      <div class="sky" aria-hidden="true"><canvas id="sky" width="320" height="56"></canvas></div>
-      <div class="wrap night-head">
-        <h2 id="arcade-h"></h2>
-        <p id="arcade-desc"></p>
-        <a class="btn" id="arcade-cta" href="#"></a>
-      </div>
-      <div class="wrap">
-        <ul class="sheet" id="sheet"></ul>
-      </div>
-    </section>
-
-    <section class="wrap older" id="older" aria-label="Older versions" hidden></section>
+  <main id="main">
+    <noscript>
+      <p class="wrap"><a href="/maths-starters/">Maths Starters</a>, <a href="/mathsgames/">Maths Arcade</a>, <a href="/maths_starters/">Old Maths Starters</a>, and books from <a href="https://www.amazon.com/dp/B0HTS86V6F">Yak Hat Publishing</a>.</p>
+    </noscript>
   </main>
 
   <footer>
@@ -234,7 +190,8 @@
   <script>
   (function () {
     'use strict';
-    var P = window.PROJECTS || [], G = window.GAMES || [], BASE = window.ARCADE_BASE || '/mathsgames/';
+    var P = window.PROJECTS || [], B = window.BOOKS || [];
+    var main = document.getElementById('main');
 
     function el(tag, cls, text) {
       var e = document.createElement(tag);
@@ -249,102 +206,54 @@
       return i;
     }
 
-    /* ───── feature projects: big screenshot + text ───── */
-    var features = document.getElementById('features');
-    var archive = document.getElementById('older');
-    features.innerHTML = '';
-    P.forEach(function (p) {
-      if (p.layout === 'feature') {
-        var s = el('section', 'wrap feature');
-        s.setAttribute('aria-labelledby', p.id + '-h');
-        var plate = el('a', 'plate'); plate.href = p.url; plate.tabIndex = -1; plate.setAttribute('aria-hidden', 'true');
-        plate.appendChild(img(p.thumb, '', 1600, 900, false));
-        var t = el('div', 'text');
-        var h = el('h2', null, p.title); h.id = p.id + '-h';
-        t.appendChild(h); t.appendChild(el('p', null, p.desc));
-        var b = el('a', 'btn', p.cta || 'Open ' + p.title); b.href = p.url;
-        t.appendChild(b);
-        s.appendChild(plate); s.appendChild(t);
-        features.appendChild(s);
-      } else if (p.layout !== 'arcade') {
-        var row = el('div', 'row');
-        if (p.thumb) { var a0 = el('a'); a0.href = p.url; a0.tabIndex = -1; a0.setAttribute('aria-hidden', 'true'); a0.appendChild(img(p.thumb, '', 800, 450, true)); row.appendChild(a0); }
-        var d = el('div');
-        d.appendChild(el('h3', null, p.title)); d.appendChild(el('p', null, p.desc));
-        var l = el('a', 'link', p.cta || 'Open ' + p.title); l.href = p.url; d.appendChild(l);
-        row.appendChild(d);
-        archive.appendChild(row); archive.hidden = false;
+    /* ───── projects ───── */
+    P.forEach(function (p, i) {
+      var box = el('section', 'project' + (i % 2 ? ' flip' : ''));
+      box.setAttribute('aria-labelledby', p.id + '-h');
+      var plate = el('a', 'plate'); plate.href = p.url; plate.tabIndex = -1; plate.setAttribute('aria-hidden', 'true');
+      plate.appendChild(img(p.thumb, '', 1600, 900, i > 1));
+      var t = el('div', 'text');
+      var h = el('h2', null, p.title); h.id = p.id + '-h';
+      t.appendChild(h); t.appendChild(el('p', null, p.desc));
+      var b = el('a', 'btn', p.cta || 'Open ' + p.title); b.href = p.url;
+      t.appendChild(b);
+      box.appendChild(plate); box.appendChild(t);
+
+      var holder;
+      if (p.theme === 'night') {
+        holder = el('div', 'night');
+        var inner = el('div', 'wrap');
+        var stamp = img('img/brand/yakhat-dark.jpg', 'Yak Hat', 640, 335, true); stamp.className = 'stamp';
+        inner.appendChild(stamp); inner.appendChild(box);
+        holder.appendChild(inner);
+      } else {
+        holder = el('div', 'wrap slot' + (i === P.length - 1 ? ' last' : ''));
+        holder.appendChild(box);
       }
+      main.appendChild(holder);
     });
 
-    /* ───── arcade band ───── */
-    var arc = P.filter(function (p) { return p.layout === 'arcade'; })[0];
-    var band = document.getElementById('arcade');
-    if (arc) {
-      band.hidden = false;
-      document.getElementById('arcade-h').textContent = arc.title;
-      document.getElementById('arcade-desc').textContent = arc.desc;
-      var cta = document.getElementById('arcade-cta'); cta.textContent = arc.cta || 'Open ' + arc.title; cta.href = arc.url;
-      var sheet = document.getElementById('sheet');
-      G.forEach(function (g) {
-        var li = document.createElement('li'), a = el('a', 'shot');
-        a.href = BASE + g.dir + '/';
-        a.appendChild(img('img/game-' + g.dir + '.jpg', '', 800, 450, true));
-        a.appendChild(el('b', null, g.name)); a.appendChild(el('span', null, g.topic));
-        li.appendChild(a); sheet.appendChild(li);
+    /* ───── books ───── */
+    if (B.length) {
+      var s = el('section', 'wrap books');
+      s.setAttribute('aria-labelledby', 'books-h');
+      var h2 = el('h2', null, 'Books from Yak Hat Publishing'); h2.id = 'books-h';
+      s.appendChild(h2);
+      s.appendChild(el('p', 'lede', 'Published by Yak Hat Publishing and sold on Amazon.'));
+      var ul = el('ul', 'shelf');
+      B.forEach(function (bk) {
+        var li = el('li', 'book');
+        if (bk.cover) li.appendChild(img(bk.cover, (bk.title || 'Book') + ' cover', 336, 504, true));
+        var d = el('div');
+        if (bk.title) d.appendChild(el('h3', null, bk.title));
+        if (bk.note) d.appendChild(el('p', null, bk.note));
+        var a = el('a', null, 'View on Amazon'); a.href = bk.url; a.rel = 'noopener';
+        d.appendChild(a);
+        li.appendChild(d); ul.appendChild(li);
       });
-      var so = el('li', 'signoff');
-      so.appendChild(img('img/brand/yakhat-dark.jpg', 'Yak Hat', 640, 335, true));
-      sheet.appendChild(so);
+      s.appendChild(ul);
+      main.appendChild(s);
     }
-
-    /* ───── a still night skyline above the arcade (drawn once, no animation) ───── */
-    var W = 320, H = 56, ST = 50;
-    var cv = document.getElementById('sky'), ctx = cv.getContext('2d');
-    function rng(seed) {
-      return function () {
-        seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-        var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-        return ((t ^ t >>> 14) >>> 0) / 4294967296;
-      };
-    }
-    function hex(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
-    var BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
-    function thr(x, y) { return (BAYER[y & 3][x & 3] + 0.5) / 16; }
-    function rect(c, x, y, w, h) { ctx.fillStyle = c; ctx.fillRect(x | 0, y | 0, w | 0, h | 0); }
-
-    (function paint() {
-      var stops = ['#070508', '#0e0816', '#1a0e2c', '#2c1246', '#4a1a5e', '#6e2760'].map(hex);
-      var img_ = ctx.createImageData(W, ST), n = stops.length;
-      for (var y = 0; y < ST; y++) {
-        var pos = Math.pow(y / (ST - 1), 1.25) * (n - 1), i = Math.min(n - 2, Math.floor(pos)), f = pos - i;
-        for (var x = 0; x < W; x++) {
-          var c = f > thr(x, y) ? stops[i + 1] : stops[i], k = (y * W + x) * 4;
-          img_.data[k] = c[0]; img_.data[k + 1] = c[1]; img_.data[k + 2] = c[2]; img_.data[k + 3] = 255;
-        }
-      }
-      ctx.putImageData(img_, 0, 0);
-      var r = rng(7);
-      for (var s = 0; s < 22; s++) rect('#5a4a80', r() * W, r() * 18, 1, 1);
-      function skyline(color, minH, maxH, minW, maxW, winP, seed, cols) {
-        var q = rng(seed), x = -4;
-        while (x < W) {
-          var w = minW + (q() * (maxW - minW) | 0), h = minH + (q() * (maxH - minH) | 0), top = ST - h;
-          rect(color, x, top, w, h);
-          var d = q();
-          if (d < .3) rect(color, x + (w >> 1), top - 6, 1, 6);
-          else if (d < .5) rect(color, x + 1, top - 2, w - 2, 2);
-          if (winP) for (var wy = top + 3; wy < ST - 3; wy += 4)
-            for (var wx = x + 2; wx < x + w - 2; wx += 3)
-              if (q() < winP) rect(cols[q() * cols.length | 0], wx, wy, 1, 2);
-          x += w + (q() * 2 | 0);
-        }
-      }
-      skyline('#1a1030', 10, 30, 10, 22, .03, 11, ['#4a3a78']);
-      skyline('#0d0916', 14, 38, 12, 26, .09, 23, ['#d9cfe2', '#ff6fae', '#ffb347', '#8b7794']);
-      rect('#070508', 0, ST, W, H - ST);
-    })();
   })();
   </script>
 </body>
