@@ -85,6 +85,8 @@
       .foot .logo { width: 96px; }
     }
   </style>
+  <script data-goatcounter="https://jakmann86.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
   <header class="wrap hero">
@@ -139,6 +141,7 @@
       var h = el('h2', null, p.title); h.id = p.id + '-h';
       t.appendChild(h); t.appendChild(el('p', null, p.desc));
       var b = el('a', 'btn', p.cta || 'Open ' + p.title); b.href = p.url;
+      b.setAttribute('data-goatcounter-click', 'open-' + p.id);
       t.appendChild(b);
       box.appendChild(plate); box.appendChild(t);
       var holder = el('div', 'wrap slot');
@@ -162,6 +165,7 @@
       s.appendChild(ul);
       if (window.WRITING) {
         var a = el('a', 'more', window.WRITING.label); a.href = window.WRITING.url; a.rel = 'noopener';
+        a.setAttribute('data-goatcounter-click', 'open-medium');
         s.appendChild(a);
       }
       main.appendChild(s);
