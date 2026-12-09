@@ -59,11 +59,13 @@
     .pub { border-top: 1px solid var(--line); padding-top: 56px; padding-bottom: 88px; }
     .pub h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; }
     .pub .lede { margin-top: 10px; color: var(--soft); max-width: 34em; }
-    .shelf { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 32px; }
-    .book { padding: 20px 0; border-top: 1px solid var(--line); }
+    .shelf { list-style: none; display: flex; flex-wrap: wrap; gap: 48px 56px; margin-top: 36px; align-items: flex-start; }
+    .book { width: 260px; }
+    .book img { display: block; width: 100%; height: auto; box-shadow: 10px 10px 0 var(--plate-shadow); margin-bottom: 26px; }
+    .book.plain { padding-top: 20px; border-top: 1px solid var(--line); }
     .book h3 { font-size: 1.3rem; line-height: 1.25; }
+    .book .rule { height: 0; }
     .book p { margin-top: 4px; color: var(--soft); font-size: 1rem; }
-    .pub .more { display: inline-block; margin-top: 28px; font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--sun); }
 
     footer { border-top: 1px solid var(--line); }
     .foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 40px; color: var(--soft); font-size: 1rem; }
@@ -76,7 +78,6 @@
       .project { grid-template-columns: 1fr; gap: 40px; }
       .plate { box-shadow: 12px 12px 0 var(--plate-shadow); margin-right: 12px; }
       .slot { padding-bottom: 80px; }
-      .shelf { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .wrap { padding-left: 20px; padding-right: 20px; }
@@ -107,7 +108,7 @@
         <img src="img/brand/yakhat-skull-light.png" width="1120" height="569" alt="">
         <img src="img/brand/yakhat-hat-amber.png" width="1120" height="569" alt="">
       </div>
-      <span>Yak Hat Education &middot; <a href="https://github.com/Jakmann86" rel="noopener">GitHub</a></span>
+      <span>Yak Hat Education &middot; <a href="https://github.com/Jakmann86" rel="noopener">GitHub</a> &middot; <a id="medium" href="https://medium.com/@yakhat86" rel="noopener" data-goatcounter-click="open-medium">Medium</a></span>
     </div>
   </footer>
 
@@ -150,24 +151,20 @@
     });
 
     /* ───── publishing ───── */
-    if (B.length || window.WRITING) {
+    if (B.length) {
       var s = el('section', 'wrap pub');
       s.setAttribute('aria-labelledby', 'pub-h');
       var h2 = el('h2', null, 'Yak Hat Publishing'); h2.id = 'pub-h';
       s.appendChild(h2);
       var ul = el('ul', 'shelf');
       B.forEach(function (bk) {
-        var li = el('li', 'book');
+        var li = el('li', 'book' + (bk.cover ? '' : ' plain'));
+        if (bk.cover) li.appendChild(img(bk.cover, bk.title + ' cover', 640, 828, true));
         li.appendChild(el('h3', null, bk.title));
         if (bk.note) li.appendChild(el('p', null, bk.note));
         ul.appendChild(li);
       });
       s.appendChild(ul);
-      if (window.WRITING) {
-        var a = el('a', 'more', window.WRITING.label); a.href = window.WRITING.url; a.rel = 'noopener';
-        a.setAttribute('data-goatcounter-click', 'open-medium');
-        s.appendChild(a);
-      }
       main.appendChild(s);
     }
   })();

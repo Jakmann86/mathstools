@@ -50,10 +50,11 @@ window.PROJECTS = [
 ];
 
 // Books from Yak Hat Publishing, shown as plain titles for now.
-// Add a `url` later and the page can link to them.
+// `cover` is optional (e.g. 'img/books/name.jpg'). Add a `url` to make a title a link.
 window.BOOKS = [
-  { title: 'Maths Crosswords', note: 'By Malcolm Finney.' },
-  { title: 'The Effective Happy Teacher', note: 'By Malcolm Finney.' },
+  { title: 'Maths Crosswords', note: '40 word and number puzzles for ages 11 to 14, with full answers. By Malcolm Finney.', cover: 'img/books/maths-crosswords.jpg' },
+  // Waiting for the cover image:
+  // { title: 'The Effective Happy Teacher', note: 'By Malcolm Finney.', cover: 'img/books/effective-happy-teacher.jpg' },
 ];
 
-window.WRITING = { label: 'Read the articles on Medium', url: 'https://medium.com/@yakhat86' };
+window.WRITING = { label: 'Medium', url: 'https://medium.com/@yakhat86' };
