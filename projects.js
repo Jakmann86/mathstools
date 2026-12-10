@@ -35,7 +35,7 @@ window.PROJECTS = [
     id: 'starters-old',
     title: 'Old Maths Starters',
     desc: 'The first version of the starters site, with a scheme-of-work view. It still works and has been replaced by the new board.',
-    url: '/maths_starters/',
+    url: 'https://jakmann86.github.io/maths_starters/',
     thumb: 'img/starters-old.jpg',
     cta: 'Open Old Maths Starters',
   },
