@@ -27,7 +27,7 @@ window.PROJECTS = [
     theme: 'night',
     title: 'Maths Arcade',
     desc: 'Games that hide real maths inside shooting galleries, bakeries, skate parks and flight sims. Each game covers one topic.',
-    url: '/mathsgames/',
+    url: 'https://jakmann86.github.io/mathsgames/',
     thumb: 'img/arcade.jpg',
     cta: 'Open the arcade',
   },
